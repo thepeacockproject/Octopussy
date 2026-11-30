@@ -62,8 +62,8 @@ func TestOAuthTokenWithContentType(t *testing.T) {
 	}
 }
 
-// TestOAuthTokenMissingFields verifies the error path still rejects a body with
-// no grant_type or external user id.
+// TestOAuthTokenMissingFields verifies the error path rejects a body with no
+// grant_type or external user id.
 func TestOAuthTokenMissingFields(t *testing.T) {
 	c, _ := apitest.NewTestController(t)
 
@@ -86,6 +86,66 @@ func TestOAuthTokenRejectsInvalidSteamUserId(t *testing.T) {
 
 	if rr.Code != http.StatusBadRequest {
 		t.Fatalf("status = %d, want 400", rr.Code)
+	}
+}
+
+// TestOAuthTokenRejectsUnsupportedGrant checks that only the stores with a
+// login path of their own are accepted, however complete the rest of the body.
+func TestOAuthTokenRejectsUnsupportedGrant(t *testing.T) {
+	c, _ := apitest.NewTestController(t)
+
+	for _, body := range []string{
+		"grant_type=external_apple&apple_userid=000000.0123456789abcdef0123456789abcdef.0000&gs=apple-prod_1",
+		"grant_type=external_xbox&userid=0123&gs=xbox-prod_1",
+		"steam_userid=0123&gs=steam-prod_1",
+	} {
+		rr := httptest.NewRecorder()
+		c.Handler().ServeHTTP(rr, httptest.NewRequest(http.MethodPost, "/oauth/token", strings.NewReader(body)))
+
+		if rr.Code != http.StatusBadRequest {
+			t.Errorf("status = %d, want 400 for body %q", rr.Code, body)
+		}
+	}
+}
+
+// TestOAuthTokenSteamLoginClaims checks that the Steam path identifies the
+// login by its Steam fields, and takes nothing from Epic's.
+func TestOAuthTokenSteamLoginClaims(t *testing.T) {
+	c, _ := apitest.NewTestController(t)
+
+	// device_id is an Epic field; a Steam login that carries one ignores it.
+	body := steamLoginBody + "&device_id=3801043134"
+	rr := httptest.NewRecorder()
+	c.Handler().ServeHTTP(rr, httptest.NewRequest(http.MethodPost, "/oauth/token", strings.NewReader(body)))
+
+	if rr.Code != http.StatusOK {
+		t.Fatalf("status = %d, want 200; body = %s", rr.Code, rr.Body.String())
+	}
+	var resp other.OAuthTokenResponse
+	if err := json.Unmarshal(rr.Body.Bytes(), &resp); err != nil {
+		t.Fatalf("decode: %v", err)
+	}
+	claims, err := c.JWT.Parse(resp.AccessToken)
+	if err != nil {
+		t.Fatalf("parse issued token: %v", err)
+	}
+
+	if claims.Platform != "steam" || claims.UserId != "0123" || claims.AuthMethod != "external_steam" {
+		t.Errorf("claims = platform %q userid %q auth:method %q, want steam / 0123 / external_steam",
+			claims.Platform, claims.UserId, claims.AuthMethod)
+	}
+	if claims.PIS != "3768760" {
+		t.Errorf("pis = %q, want the Steam app id 3768760", claims.PIS)
+	}
+	if claims.EpicDevice != "" {
+		t.Errorf("epic:dvi = %q, want it absent from a Steam token", claims.EpicDevice)
+	}
+	if claims.Subject == "" || claims.ClientId != claims.Subject || claims.UniqueName != claims.Subject {
+		t.Errorf("sub %q, client_id %q and unique_name %q should all be the profile id",
+			claims.Subject, claims.ClientId, claims.UniqueName)
+	}
+	if got := []string(claims.Audience); len(got) != 1 || got[0] != "steam-prod_1" {
+		t.Errorf("aud = %v, want [steam-prod_1]", got)
 	}
 }
 

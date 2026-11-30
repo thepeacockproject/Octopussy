@@ -44,121 +44,113 @@ func (c *Handler) handleOAuthToken(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	grantType := form.Get("grant_type")
-	platform, platformIdField := platformForGrant(grantType)
-	platformId := form.Get(platformIdField)
-
-	if grantType == "" || platformId == "" {
-		c.WriteJSON(w, http.StatusBadRequest, map[string]string{"error": "missing grant_type or external user id"})
-		return
+	switch form.Get("grant_type") {
+	case "external_steam":
+		c.handleOAuthTokenForSteam(w, r, form)
+	case "external_epic":
+		c.handleOAuthTokenForEpic(w, r, form)
+	default:
+		c.WriteJSON(w, http.StatusBadRequest, map[string]string{"error": "unsupported grant_type"})
 	}
+}
 
-	if platform == "steam" && !steamUserIdPattern.MatchString(platformId) {
+// handleOAuthTokenForSteam handles the external_steam grant. The login carries
+// a Steam ticket, which also proves the player's entitlements.
+func (c *Handler) handleOAuthTokenForSteam(w http.ResponseWriter, r *http.Request, form url.Values) {
+	steamId := form.Get("steam_userid")
+	if !steamUserIdPattern.MatchString(steamId) {
 		c.WriteJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid steam_userid"})
 		return
 	}
 
-	if platform == "epic" && !epic.ValidUserId(platformId) {
+	userId, ok := c.ensureUser(w, r, form, "steam", steamId)
+	if !ok {
+		return
+	}
+
+	ents, err := c.Steam.Entitlements(r.Context(),
+		form.Get("steam_clienttoken"), form.Get("steam_identity"), steamId)
+	if !errors.Is(err, steam.ErrDisabled) {
+		c.storeEntitlements(r.Context(), "steam", userId, steamId, ents, err)
+	}
+
+	c.issueToken(w, r, form, jwt.Claims{
+		Platform: "steam",
+		UserId:   steamId,
+		PIS:      form.Get("steam_appid"),
+		RegisteredClaims: jwt.RegisteredClaims{
+			Subject: userId,
+		},
+	})
+}
+
+// handleOAuthTokenForEpic handles the external_epic grant. The login carries
+// the player's Epic token, which Epic accepts as proof of what they own.
+func (c *Handler) handleOAuthTokenForEpic(w http.ResponseWriter, r *http.Request, form url.Values) {
+	epicId := form.Get("epic_userid")
+	if !epic.ValidUserId(epicId) {
 		c.WriteJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid epic_userid"})
 		return
 	}
 
-	gs := form.Get("gs")
-
-	// The store the game was bought from: Steam sends its app id, while on
-	// Epic it is the sandbox the login token was issued for.
-	appId := form.Get("steam_appid")
-	if platform == "epic" {
-		if tok, err := epic.ParseToken(form.Get("access_token")); err == nil {
-			appId = tok.SandboxId
-		}
+	userId, ok := c.ensureUser(w, r, form, "epic", epicId)
+	if !ok {
+		return
 	}
 
+	accessToken := form.Get("access_token")
+	ents, err := c.Epic.Entitlements(r.Context(), accessToken, epicId)
+	if !errors.Is(err, epic.ErrDisabled) {
+		c.storeEntitlements(r.Context(), "epic", userId, epicId, ents, err)
+	}
+
+	// Epic has no app id in the form: the store the game was bought from is
+	// the sandbox its token was issued for.
+	sandboxId := ""
+	if tok, err := epic.ParseToken(accessToken); err == nil {
+		sandboxId = tok.SandboxId
+	}
+
+	c.issueToken(w, r, form, jwt.Claims{
+		Platform:   "epic",
+		UserId:     epicId,
+		PIS:        sandboxId,
+		EpicDevice: form.Get("device_id"),
+		RegisteredClaims: jwt.RegisteredClaims{
+			Subject: userId,
+		},
+	})
+}
+
+// ensureUser resolves the profile a platform login belongs to and persists it
+// on first login. When it reports false the error response is already written.
+func (c *Handler) ensureUser(w http.ResponseWriter, r *http.Request, form url.Values, platform, platformId string) (userId string, ok bool) {
 	// Reuse a supplied profile id, else derive a stable one from the external
 	// identity so the same account always maps to the same profile.
-	userId := form.Get("pId")
+	userId = form.Get("pId")
 	if userId == "" {
 		userId = uuid.NewSHA1(uuid.NameSpaceOID, []byte(platform+":"+platformId)).String()
 	}
 
-	// Persist the user and its external identity on first login; existing rows
-	// are left untouched. The external user id seeds the initial gamertag.
+	// Existing rows are left untouched. The external user id seeds the initial
+	// gamertag.
 	if err := c.Persistence.EnsureUser(r.Context(), userId, platformId, platform, platformId); err != nil {
 		c.Log.Error("failed to persist user", slog.String("error", err.Error()))
 		c.WriteJSON(w, http.StatusInternalServerError, map[string]string{"error": "could not issue token"})
-		return
+		return "", false
 	}
-
-	c.refreshEntitlements(r.Context(), platform, userId, platformId, form)
-
-	access, err := c.JWT.Sign(jwt.Claims{
-		ClientId:   userId,
-		Roles:      "user",
-		UniqueName: userId,
-		AuthMethod: grantType,
-		Platform:   platform,
-		Country:    "??",
-		Locale:     form.Get("locale"),
-		Region:     form.Get("rgn"),
-		GameServer: gs,
-		BuildId:    form.Get("buildid"),
-		EpicDevice: epicDevice(platform, form),
-		PIS:        appId,
-		UserId:     platformId,
-		Scope:      []string{"ioi:games"},
-		RegisteredClaims: jwt.RegisteredClaims{
-			Issuer:   shared.RequestBaseURL(r),
-			Subject:  userId,
-			Audience: jwt.Audience(gs),
-		},
-	})
-	if err != nil {
-		c.Log.Error("failed to sign token", slog.String("error", err.Error()))
-		c.WriteJSON(w, http.StatusInternalServerError, map[string]string{"error": "could not issue token"})
-		return
-	}
-
-	c.Log.Info("issued access token",
-		slog.String("profile", userId),
-		slog.String("platform", platform),
-		slog.String("grant", grantType),
-	)
-
-	c.WriteJSON(w, http.StatusOK, oAuthTokenResponse{
-		AccessToken:  access,
-		ExpiresIn:    int(c.JWT.TTL().Seconds()),
-		TokenType:    "bearer",
-		RefreshToken: userId,
-		Scope:        "ioi:games offline_access",
-	})
+	return userId, true
 }
 
-// refreshEntitlements stores the entitlements proven by the login's platform
-// credentials: the Steam ticket, or the Epic token. On failure the previously
-// stored set is kept, and login proceeds.
-func (c *Handler) refreshEntitlements(ctx context.Context, platform, userId, platformId string, form url.Values) {
-	var (
-		ents []string
-		err  error
-	)
-	switch platform {
-	case "steam":
-		ents, err = c.Steam.Entitlements(ctx,
-			form.Get("steam_clienttoken"), form.Get("steam_identity"), platformId)
-	case "epic":
-		ents, err = c.Epic.Entitlements(ctx, form.Get("access_token"), platformId)
-	default:
-		return
-	}
-
+// storeEntitlements records what a platform's validator answered for a login:
+// the entitlements it proved, or the error that stopped it. On failure the
+// previously stored set is kept, and login proceeds.
+func (c *Handler) storeEntitlements(ctx context.Context, platform, userId, platformId string, ents []string, err error) {
 	if err == nil && len(ents) > 0 {
 		if err := c.Persistence.SetEntitlements(ctx, platform, platformId, ents); err != nil {
 			c.Log.Error("failed to store entitlements",
 				slog.String("profile", userId), slog.String("error", err.Error()))
 		}
-		return
-	}
-	if errors.Is(err, steam.ErrDisabled) || errors.Is(err, epic.ErrDisabled) {
 		return
 	}
 
@@ -177,13 +169,48 @@ func (c *Handler) refreshEntitlements(ctx context.Context, platform, userId, pla
 		slog.String("profile", userId), slog.String("platform", platform), slog.String("reason", reason))
 }
 
-// epicDevice returns the device id an Epic login reports, which IOI's tokens
-// carry as the "epic:dvi" claim.
-func epicDevice(platform string, form url.Values) string {
-	if platform != "epic" {
-		return ""
+// issueToken signs the access token for an accepted login and writes the
+// response. The caller's claims identify the login (platform, external user
+// id, profile, and anything specific to its store); the claims every grant
+// shares are filled in here.
+func (c *Handler) issueToken(w http.ResponseWriter, r *http.Request, form url.Values, claims jwt.Claims) {
+	userId := claims.Subject
+	grantType := form.Get("grant_type")
+	gs := form.Get("gs")
+
+	claims.ClientId = userId
+	claims.Roles = "user"
+	claims.UniqueName = userId
+	claims.AuthMethod = grantType
+	claims.Country = "??"
+	claims.Locale = form.Get("locale")
+	claims.Region = form.Get("rgn")
+	claims.GameServer = gs
+	claims.BuildId = form.Get("buildid")
+	claims.Scope = []string{"ioi:games"}
+	claims.Issuer = shared.RequestBaseURL(r)
+	claims.Audience = jwt.Audience(gs)
+
+	access, err := c.JWT.Sign(claims)
+	if err != nil {
+		c.Log.Error("failed to sign token", slog.String("error", err.Error()))
+		c.WriteJSON(w, http.StatusInternalServerError, map[string]string{"error": "could not issue token"})
+		return
 	}
-	return form.Get("device_id")
+
+	c.Log.Info("issued access token",
+		slog.String("profile", userId),
+		slog.String("platform", claims.Platform),
+		slog.String("grant", grantType),
+	)
+
+	c.WriteJSON(w, http.StatusOK, oAuthTokenResponse{
+		AccessToken:  access,
+		ExpiresIn:    int(c.JWT.TTL().Seconds()),
+		TokenType:    "bearer",
+		RefreshToken: userId,
+		Scope:        "ioi:games offline_access",
+	})
 }
 
 // parseAuthForm parses an x-www-form-urlencoded login body WITHOUT trusting the
@@ -208,20 +235,4 @@ func parseAuthForm(r *http.Request) (url.Values, error) {
 		}
 	}
 	return values, nil
-}
-
-// platformForGrant maps an OAuth grant type to the platform string and the form
-// field that carries the external userid for it.
-func platformForGrant(grantType string) (platform, useridField string) {
-	switch grantType {
-	case "external_steam":
-		return "steam", "steam_userid"
-	case "external_epic":
-		return "epic", "epic_userid"
-	case "external_apple":
-		return "apple", "apple_userid"
-	default:
-		// Unknown grant: fall back to a generic "userid" field.
-		return "unknown", "userid"
-	}
 }
