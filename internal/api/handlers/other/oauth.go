@@ -11,6 +11,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/thepeacockproject/Octopussy/internal/api/shared"
+	"github.com/thepeacockproject/Octopussy/internal/epic"
 	"github.com/thepeacockproject/Octopussy/internal/jwt"
 	"github.com/thepeacockproject/Octopussy/internal/steam"
 )
@@ -57,8 +58,21 @@ func (c *Handler) handleOAuthToken(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	if platform == "epic" && !epic.ValidUserId(platformId) {
+		c.WriteJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid epic_userid"})
+		return
+	}
+
 	gs := form.Get("gs")
+
+	// The store the game was bought from: Steam sends its app id, while on
+	// Epic it is the sandbox the login token was issued for.
 	appId := form.Get("steam_appid")
+	if platform == "epic" {
+		if tok, err := epic.ParseToken(form.Get("access_token")); err == nil {
+			appId = tok.SandboxId
+		}
+	}
 
 	// Reuse a supplied profile id, else derive a stable one from the external
 	// identity so the same account always maps to the same profile.
@@ -75,9 +89,7 @@ func (c *Handler) handleOAuthToken(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if platform == "steam" {
-		c.refreshSteamEntitlements(r.Context(), userId, platformId, form)
-	}
+	c.refreshEntitlements(r.Context(), platform, userId, platformId, form)
 
 	access, err := c.JWT.Sign(jwt.Claims{
 		ClientId:   userId,
@@ -90,6 +102,7 @@ func (c *Handler) handleOAuthToken(w http.ResponseWriter, r *http.Request) {
 		Region:     form.Get("rgn"),
 		GameServer: gs,
 		BuildId:    form.Get("buildid"),
+		EpicDevice: epicDevice(platform, form),
 		PIS:        appId,
 		UserId:     platformId,
 		Scope:      []string{"ioi:games"},
@@ -120,19 +133,32 @@ func (c *Handler) handleOAuthToken(w http.ResponseWriter, r *http.Request) {
 	})
 }
 
-// refreshSteamEntitlements stores the entitlements proven by the login's Steam
-// ticket. On failure the previously stored set is kept, and login proceeds.
-func (c *Handler) refreshSteamEntitlements(ctx context.Context, userId, steamId string, form url.Values) {
-	ents, err := c.Steam.Entitlements(ctx,
-		form.Get("steam_clienttoken"), form.Get("steam_identity"), steamId)
+// refreshEntitlements stores the entitlements proven by the login's platform
+// credentials: the Steam ticket, or the Epic token. On failure the previously
+// stored set is kept, and login proceeds.
+func (c *Handler) refreshEntitlements(ctx context.Context, platform, userId, platformId string, form url.Values) {
+	var (
+		ents []string
+		err  error
+	)
+	switch platform {
+	case "steam":
+		ents, err = c.Steam.Entitlements(ctx,
+			form.Get("steam_clienttoken"), form.Get("steam_identity"), platformId)
+	case "epic":
+		ents, err = c.Epic.Entitlements(ctx, form.Get("access_token"), platformId)
+	default:
+		return
+	}
+
 	if err == nil && len(ents) > 0 {
-		if err := c.Persistence.SetEntitlements(ctx, "steam", steamId, ents); err != nil {
+		if err := c.Persistence.SetEntitlements(ctx, platform, platformId, ents); err != nil {
 			c.Log.Error("failed to store entitlements",
 				slog.String("profile", userId), slog.String("error", err.Error()))
 		}
 		return
 	}
-	if errors.Is(err, steam.ErrDisabled) {
+	if errors.Is(err, steam.ErrDisabled) || errors.Is(err, epic.ErrDisabled) {
 		return
 	}
 
@@ -141,14 +167,23 @@ func (c *Handler) refreshSteamEntitlements(ctx context.Context, userId, steamId 
 		reason = err.Error()
 	}
 
-	stored, getErr := c.Persistence.GetEntitlements(ctx, "steam", steamId)
+	stored, getErr := c.Persistence.GetEntitlements(ctx, platform, platformId)
 	if getErr == nil && len(stored) > 0 {
-		c.Log.Warn("could not refresh steam entitlements; recently acquired DLC may not show",
-			slog.String("profile", userId), slog.String("reason", reason))
+		c.Log.Warn("could not refresh entitlements; recently acquired DLC may not show",
+			slog.String("profile", userId), slog.String("platform", platform), slog.String("reason", reason))
 		return
 	}
-	c.Log.Error("could not get steam entitlements for user",
-		slog.String("profile", userId), slog.String("reason", reason))
+	c.Log.Error("could not get entitlements for user",
+		slog.String("profile", userId), slog.String("platform", platform), slog.String("reason", reason))
+}
+
+// epicDevice returns the device id an Epic login reports, which IOI's tokens
+// carry as the "epic:dvi" claim.
+func epicDevice(platform string, form url.Values) string {
+	if platform != "epic" {
+		return ""
+	}
+	return form.Get("device_id")
 }
 
 // parseAuthForm parses an x-www-form-urlencoded login body WITHOUT trusting the

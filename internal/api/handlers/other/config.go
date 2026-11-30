@@ -102,7 +102,7 @@ func (c *Handler) handleOnlineConfig(w http.ResponseWriter, r *http.Request) {
 				GlobalAuthentication: onlineConfigGlobalAuth{
 					AuthenticationHost: base,
 					OAuthPath:          "oauth/token",
-					RequestedAudience:  "steam-prod_1",
+					RequestedAudience:  configName + "_1",
 				},
 			},
 		}},
