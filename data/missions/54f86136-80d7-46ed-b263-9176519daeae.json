@@ -1,0 +1,35 @@
+{
+  "id": "54f86136-80d7-46ed-b263-9176519daeae",
+  "Gameplay": {
+    "Checkpoint": "TSIM_ROSE_TIGERBEETLE_DAY_TIMETRIAL",
+    "Tags": [
+      "rose_tigerbeetle"
+    ],
+    "Type": 0,
+    "Rewards": {
+      "Xp": 0,
+      "Intel": 100,
+      "Unlockables": []
+    },
+    "RequirementTags": "",
+    "RequiredCheckpoint": "",
+    "Entitlements": []
+  },
+  "Ui": {
+    "Title": "Rose_Tigerbeetle_Day_TimeTrial_Name",
+    "Image": "images/tacticalsims/activities/rose_tigerbeetle/rose_tigerbeetle_day_timetrial_skyscraper.jpg",
+    "HighResImage": "images/tacticalsims/activities/rose_tigerbeetle/rose_tigerbeetle_day_timetrial.jpg",
+    "Description": "Rose_Tigerbeetle_Day_TimeTrial_Desc",
+    "Location": "Rose_Tigerbeetle_Location_Name",
+    "Goal": "",
+    "Objectives": [
+      "Rose_Tigerbeetle_Goal_TimeTrial"
+    ],
+    "Requirements": [],
+    "ShortDescription": ""
+  },
+  "Ugc": {
+    "Objectives": []
+  },
+  "Group": null
+}

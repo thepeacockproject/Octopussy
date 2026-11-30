@@ -1,0 +1,41 @@
+{
+  "id": "4c12c5a1-4d26-4a00-b21a-b5c82d4f92cd",
+  "Gameplay": {
+    "Checkpoint": "PepperCricket_Escalation",
+    "Tags": [
+      "online_global",
+      "peppercricket"
+    ],
+    "Type": 1,
+    "Rewards": {
+      "Xp": 0,
+      "Intel": 0,
+      "Unlockables": []
+    },
+    "RequirementTags": "",
+    "RequiredCheckpoint": "",
+    "Entitlements": []
+  },
+  "Ui": {
+    "Title": "Pepper_Cricket_Name",
+    "Image": "images/tacticalsims/escalations/pepper/s_pepper_cricket.jpg",
+    "HighResImage": "images/tacticalsims/escalations/pepper/pepper_cricket.jpg",
+    "Description": "Pepper_Cricket_Desc",
+    "Location": "Pepper_Cricket_Location_Name",
+    "Goal": "Pepper_Cricket_Goal_Name",
+    "Objectives": [],
+    "Requirements": [],
+    "ShortDescription": ""
+  },
+  "Ugc": {
+    "Objectives": []
+  },
+  "Group": {
+    "Parent": null,
+    "Children": [
+      "e0d50ec3-4924-4fb4-8696-c744aa87d484",
+      "e3632353-6dba-44f9-92f7-9517ab57869f",
+      "67d3a748-0458-4eb3-bbad-80a10c5fddd8"
+    ]
+  }
+}

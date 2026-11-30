@@ -1,0 +1,36 @@
+{
+  "id": "253246f6-08b7-47f9-854e-615a5792089c",
+  "Gameplay": {
+    "Checkpoint": "TSIM_MAGNOLIA_JEWELBEETLE",
+    "Tags": [
+      "magnolia_jewelbeetle",
+      "online_global"
+    ],
+    "Type": 0,
+    "Rewards": {
+      "Xp": 0,
+      "Intel": 300,
+      "Unlockables": []
+    },
+    "RequirementTags": "",
+    "RequiredCheckpoint": "",
+    "Entitlements": []
+  },
+  "Ui": {
+    "Title": "Magnolia_JewelBeetle_Name",
+    "Image": "images/tacticalsims/operations/magnolia/magnolia_jewelbeetle_skyscraper.jpg",
+    "HighResImage": "images/tacticalsims/operations/magnolia/magnolia_jewelbeetle.jpg",
+    "Description": "Magnolia_JewelBeetle_Desc",
+    "Location": "Magnolia_JewelBeetle_Location",
+    "Goal": "",
+    "Objectives": [
+      "Magnolia_JewelBeetle_Goal"
+    ],
+    "Requirements": [],
+    "ShortDescription": ""
+  },
+  "Ugc": {
+    "Objectives": []
+  },
+  "Group": null
+}
