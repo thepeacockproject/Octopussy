@@ -1,14 +1,20 @@
 package other_test
 
 import (
+	"context"
+	"encoding/base64"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"slices"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/thepeacockproject/Octopussy/internal/api/apitest"
 	"github.com/thepeacockproject/Octopussy/internal/api/handlers/other"
+	"github.com/thepeacockproject/Octopussy/internal/controller"
+	"github.com/thepeacockproject/Octopussy/internal/epic"
 )
 
 // The exact body the game's Steam auth client sends.
@@ -77,6 +83,130 @@ func TestOAuthTokenRejectsInvalidSteamUserId(t *testing.T) {
 	req := httptest.NewRequest(http.MethodPost, "/oauth/token", strings.NewReader(body))
 	rr := httptest.NewRecorder()
 	c.Handler().ServeHTTP(rr, req)
+
+	if rr.Code != http.StatusBadRequest {
+		t.Fatalf("status = %d, want 400", rr.Code)
+	}
+}
+
+const testEpicId = "f00dfeedf00dfeedf00dfeedf00dfeed"
+
+// epicToken builds an unsigned stand-in for the Epic token the game sends as
+// access_token; the server only reads its claims.
+func epicToken(t *testing.T, sub string) string {
+	t.Helper()
+	claims, err := json.Marshal(map[string]any{
+		"sub": sub, "pfsid": epic.Namespace, "exp": time.Now().Add(time.Hour).Unix(),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return "eyJ0IjoiZXBpY19pZCJ9." + base64.RawURLEncoding.EncodeToString(claims) + ".c2ln"
+}
+
+// epicLoginBody mirrors the body the game's Epic auth client sends.
+func epicLoginBody(epicId, token string) string {
+	return "grant_type=external_epic&epic_userid=" + epicId + "&pId=&fsp=false&access_token=" + token +
+		"&epic_api=15&device_id=3801043134&buildid=10837852&locale=en&rgn=en&gs=epic-prod_1"
+}
+
+// useFakeEpic points the controller at a stand-in ownership API that reports
+// the given catalog items as owned.
+func useFakeEpic(t *testing.T, c *controller.Controller, owned ...string) {
+	t.Helper()
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		type item struct {
+			Namespace string `json:"namespace"`
+			ItemId    string `json:"itemId"`
+			Owned     bool   `json:"owned"`
+		}
+		items := []item{}
+		for _, o := range owned {
+			items = append(items, item{Namespace: epic.Namespace, ItemId: o, Owned: true})
+		}
+		json.NewEncoder(w).Encode(items)
+	}))
+	t.Cleanup(srv.Close)
+
+	ev, err := epic.NewValidator(epic.Config{Method: epic.MethodEpic, APIURL: srv.URL})
+	if err != nil {
+		t.Fatalf("epic validator: %v", err)
+	}
+	c.Epic = ev
+}
+
+func TestOAuthTokenEpicLogin(t *testing.T) {
+	c, _ := apitest.NewTestController(t)
+	useFakeEpic(t, c, epic.Catalog[2], epic.Catalog[5])
+
+	body := epicLoginBody(testEpicId, epicToken(t, testEpicId))
+	rr := httptest.NewRecorder()
+	c.Handler().ServeHTTP(rr, httptest.NewRequest(http.MethodPost, "/oauth/token", strings.NewReader(body)))
+
+	if rr.Code != http.StatusOK {
+		t.Fatalf("status = %d, want 200; body = %s", rr.Code, rr.Body.String())
+	}
+	var resp other.OAuthTokenResponse
+	if err := json.Unmarshal(rr.Body.Bytes(), &resp); err != nil {
+		t.Fatalf("decode: %v", err)
+	}
+
+	// The issued token carries the same Epic claims as IOI's.
+	claims, err := c.JWT.Parse(resp.AccessToken)
+	if err != nil {
+		t.Fatalf("parse issued token: %v", err)
+	}
+	if claims.Platform != "epic" || claims.UserId != testEpicId || claims.AuthMethod != "external_epic" {
+		t.Errorf("claims = platform %q userid %q auth:method %q, want epic / %s / external_epic",
+			claims.Platform, claims.UserId, claims.AuthMethod, testEpicId)
+	}
+	if claims.PIS != epic.Namespace {
+		t.Errorf("pis = %q, want the Epic sandbox %s", claims.PIS, epic.Namespace)
+	}
+	if claims.EpicDevice != "3801043134" {
+		t.Errorf("epic:dvi = %q, want 3801043134", claims.EpicDevice)
+	}
+
+	// What Epic reported as owned is stored against the Epic identity.
+	stored, err := c.Persistence.GetEntitlements(context.Background(), "epic", testEpicId)
+	if err != nil {
+		t.Fatalf("get entitlements: %v", err)
+	}
+	want := []string{epic.Catalog[2], epic.Catalog[5]}
+	slices.Sort(want)
+	if !slices.Equal(stored, want) {
+		t.Errorf("stored entitlements = %v, want %v", stored, want)
+	}
+}
+
+// TestOAuthTokenEpicLoginUnverified checks that a login whose token belongs to
+// a different Epic account still succeeds, but proves no entitlements.
+func TestOAuthTokenEpicLoginUnverified(t *testing.T) {
+	c, _ := apitest.NewTestController(t)
+	useFakeEpic(t, c, epic.Catalog...)
+
+	body := epicLoginBody(testEpicId, epicToken(t, strings.Repeat("a", 32)))
+	rr := httptest.NewRecorder()
+	c.Handler().ServeHTTP(rr, httptest.NewRequest(http.MethodPost, "/oauth/token", strings.NewReader(body)))
+
+	if rr.Code != http.StatusOK {
+		t.Fatalf("status = %d, want 200; body = %s", rr.Code, rr.Body.String())
+	}
+	stored, err := c.Persistence.GetEntitlements(context.Background(), "epic", testEpicId)
+	if err != nil {
+		t.Fatalf("get entitlements: %v", err)
+	}
+	if len(stored) != 0 {
+		t.Errorf("stored entitlements = %v, want none", stored)
+	}
+}
+
+func TestOAuthTokenRejectsInvalidEpicUserId(t *testing.T) {
+	c, _ := apitest.NewTestController(t)
+
+	body := epicLoginBody("not-an-epic-id", epicToken(t, testEpicId))
+	rr := httptest.NewRecorder()
+	c.Handler().ServeHTTP(rr, httptest.NewRequest(http.MethodPost, "/oauth/token", strings.NewReader(body)))
 
 	if rr.Code != http.StatusBadRequest {
 		t.Fatalf("status = %d, want 400", rr.Code)

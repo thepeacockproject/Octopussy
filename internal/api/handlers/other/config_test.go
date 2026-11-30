@@ -42,6 +42,10 @@ func TestOnlineConfigDiscovery(t *testing.T) {
 	if v.GameVer != other.SupportedGameVersion {
 		t.Errorf("GAME_VER = %q, want %q", v.GameVer, other.SupportedGameVersion)
 	}
+	// The audience follows the store the config was requested for.
+	if got := v.ServerVer.GlobalAuthentication.RequestedAudience; got != "pc-prod_1" {
+		t.Errorf("RequestedAudience = %q, want pc-prod_1", got)
+	}
 
 	// Every service URL should point back at the requesting host.
 	const want = "http://octopussy.example:8080"

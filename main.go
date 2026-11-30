@@ -20,6 +20,7 @@ import (
 	"github.com/thepeacockproject/Octopussy/internal/api"
 	"github.com/thepeacockproject/Octopussy/internal/content"
 	"github.com/thepeacockproject/Octopussy/internal/controller"
+	"github.com/thepeacockproject/Octopussy/internal/epic"
 	"github.com/thepeacockproject/Octopussy/internal/jwt"
 	"github.com/thepeacockproject/Octopussy/internal/logging"
 	"github.com/thepeacockproject/Octopussy/internal/persistence"
@@ -136,7 +137,15 @@ func run() error {
 	}
 	log.Info("steam authentication configured", slog.String("method", string(steamValidator.Method())))
 
-	ctrl := controller.New(log, jwtMgr, st, gameContent, steamValidator)
+	epicValidator, err := epic.NewValidator(epic.Config{
+		Method: epic.MethodEpic,
+		APIURL: os.Getenv("OCTOPUSSY_EPIC_API_URL"),
+	})
+	if err != nil {
+		return err
+	}
+
+	ctrl := controller.New(log, jwtMgr, st, gameContent, steamValidator, epicValidator)
 	api.RegisterRoutes(ctrl)
 
 	addr := os.Getenv("OCTOPUSSY_ADDR")

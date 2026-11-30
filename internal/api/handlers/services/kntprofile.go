@@ -43,8 +43,8 @@ func (c *Handler) handleSetClientEntitlements(w http.ResponseWriter, _ *http.Req
 }
 
 // handleGetEntitlements reports the platform entitlements verified for the
-// caller at login. With none on record it falls back to the Steam validator's
-// policy.
+// caller at login. With none on record it falls back to the policy of that
+// platform's validator.
 func (c *Handler) handleGetEntitlements(w http.ResponseWriter, r *http.Request) {
 	platform, platformId, ok := shared.GetIdentity(r)
 	if !ok {
@@ -58,8 +58,13 @@ func (c *Handler) handleGetEntitlements(w http.ResponseWriter, r *http.Request) 
 		c.WriteJSON(w, http.StatusInternalServerError, map[string]string{"error": "internal error"})
 		return
 	}
-	if len(ents) == 0 && platform == "steam" {
-		ents = c.Steam.Fallback()
+	if len(ents) == 0 {
+		switch platform {
+		case "steam":
+			ents = c.Steam.Fallback()
+		case "epic":
+			ents = c.Epic.Fallback()
+		}
 	}
 
 	c.WriteJSON(w, http.StatusOK, getEntitlementsResponse{
