@@ -1,0 +1,35 @@
+{
+  "id": "e99327f2-f6fd-4abd-b235-7af4a16269ba",
+  "Gameplay": {
+    "Checkpoint": "TSIM_ROSE_TIGERBEETLE",
+    "Tags": [
+      "rose_tigerbeetle"
+    ],
+    "Type": 0,
+    "Rewards": {
+      "Xp": 0,
+      "Intel": 100,
+      "Unlockables": []
+    },
+    "RequirementTags": "",
+    "RequiredCheckpoint": "",
+    "Entitlements": []
+  },
+  "Ui": {
+    "Title": "Rose_Tigerbeetle_Night_Name",
+    "Image": "images/tacticalsims/activities/rose_tigerbeetle/rose_tigerbeetle_night_skyscraper.jpg",
+    "HighResImage": "images/tacticalsims/activities/rose_tigerbeetle/rose_tigerbeetle_night.jpg",
+    "Description": "Rose_Tigerbeetle_Night_Desc",
+    "Location": "Rose_Tigerbeetle_Location_Name",
+    "Goal": "",
+    "Objectives": [
+      "Rose_Tigerbeetle_Goal_Name"
+    ],
+    "Requirements": [],
+    "ShortDescription": ""
+  },
+  "Ugc": {
+    "Objectives": []
+  },
+  "Group": null
+}

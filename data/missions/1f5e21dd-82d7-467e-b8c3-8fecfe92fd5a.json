@@ -1,0 +1,35 @@
+{
+  "id": "1f5e21dd-82d7-467e-b8c3-8fecfe92fd5a",
+  "Gameplay": {
+    "Checkpoint": "TSIM_ROSE_TIGERBEETLE_REVERSED",
+    "Tags": [
+      "rose_tigerbeetle"
+    ],
+    "Type": 0,
+    "Rewards": {
+      "Xp": 0,
+      "Intel": 100,
+      "Unlockables": []
+    },
+    "RequirementTags": "",
+    "RequiredCheckpoint": "",
+    "Entitlements": []
+  },
+  "Ui": {
+    "Title": "Rose_Tigerbeetle_Day_Name",
+    "Image": "images/tacticalsims/activities/rose_tigerbeetle/rose_tigerbeetle_day_skyscraper.jpg",
+    "HighResImage": "images/tacticalsims/activities/rose_tigerbeetle/rose_tigerbeetle_day.jpg",
+    "Description": "Rose_Tigerbeetle_Day_Desc",
+    "Location": "Rose_Tigerbeetle_Location_Name",
+    "Goal": "",
+    "Objectives": [
+      "Rose_Tigerbeetle_Goal_Name"
+    ],
+    "Requirements": [],
+    "ShortDescription": ""
+  },
+  "Ugc": {
+    "Objectives": []
+  },
+  "Group": null
+}

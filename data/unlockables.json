@@ -242,6 +242,28 @@
     "Category": "gadget_dart"
   },
   {
+    "Title": "UI_UNLOCKABLE_GADGET_SKIN_WISHLIST_SILVERTONE_NAME",
+    "Description": "UI_UNLOCKABLE_GADGET_SKIN_WISHLIST_SILVERTONE_DESC",
+    "Image": "images/TacticalSims/unlockables/gadget_skin_wishlist_silvertone.png",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": true,
+    "RequiredCheckpoint": "Sunflower_Cine_Start",
+    "IntelShop": false,
+    "UnlockableState": {
+      "Id": "b5ae74d6-3f19-4c4d-b383-bf33605c26bc"
+    },
+    "RequiredLevel": 0,
+    "PriceCurrency": "Intel",
+    "PriceValue": 0,
+    "GrantedItems": [],
+    "Unlocks": [],
+    "Type": "gadget_skin",
+    "Category": "gadget_mine"
+  },
+  {
     "Title": "UI_UNLOCKABLE_GADGET_SKIN_INTEL_SHOP_TACSIM_EARBUDS_NAME",
     "Description": "UI_UNLOCKABLE_GADGET_SKIN_INTEL_SHOP_TACSIM_EARBUDS_DESC",
     "Image": "images/TacticalSims/unlockables/gadget_skin_intel_shop_tacsim_earbuds.png",
@@ -824,7 +846,7 @@
   {
     "Title": "UI_UNLOCKABLE_GADGET_UPGRADE_INTEL_SHOP_UPGRADE_DART_STRENGTH_1_NAME",
     "Description": "UI_UNLOCKABLE_GADGET_UPGRADE_INTEL_SHOP_UPGRADE_DART_STRENGTH_1_DESC",
-    "Image": "images/TacticalSims/unlockables/gadget_upgrades/Upgrade_DamageOverTime.png",
+    "Image": "images/TacticalSims/unlockables/gadget_upgrades/Upgrade_Duration.png",
     "Comment": "",
     "HighResImage": "",
     "FeaturedImage": "",
@@ -868,7 +890,7 @@
   {
     "Title": "UI_UNLOCKABLE_GADGET_UPGRADE_INTEL_SHOP_UPGRADE_SHOCK_STRENGTH_2_NAME",
     "Description": "UI_UNLOCKABLE_GADGET_UPGRADE_INTEL_SHOP_UPGRADE_SHOCK_STRENGTH_2_DESC",
-    "Image": "images/TacticalSims/unlockables/gadget_upgrades/Upgrade_Stagger.png",
+    "Image": "images/TacticalSims/unlockables/gadget_upgrades/Upgrade_Duration.png",
     "Comment": "",
     "HighResImage": "",
     "FeaturedImage": "",
@@ -998,6 +1020,28 @@
     "Category": "gadget_smoke"
   },
   {
+    "Title": "UI_UNLOCKABLE_OUTFIT_LE CHIFFRE_CASINO_SUIT_NAME",
+    "Description": "UI_UNLOCKABLE_OUTFIT_LE CHIFFRE_CASINO_SUIT_DESC",
+    "Image": "images/TacticalSims/unlockables/outfit_le chiffre_casino_suit.png",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": true,
+    "IsNew": true,
+    "RequiredCheckpoint": "",
+    "IntelShop": false,
+    "UnlockableState": {
+      "Id": "99ec624e-40d2-4190-b005-85ae1edd1732"
+    },
+    "RequiredLevel": 0,
+    "PriceCurrency": "Intel",
+    "PriceValue": 0,
+    "GrantedItems": [],
+    "Unlocks": [],
+    "Type": "outfit",
+    "Category": "formal"
+  },
+  {
     "Title": "UI_UNLOCKABLE_OUTFIT_CHALLENGE_CLOVER_OUTFIT_NAME",
     "Description": "UI_UNLOCKABLE_OUTFIT_CHALLENGE_CLOVER_OUTFIT_DESC",
     "Image": "images/TacticalSims/unlockables/outfit_clover.png",
@@ -1086,6 +1130,74 @@
     "Category": "formal"
   },
   {
+    "Title": "UI_UNLOCKABLE_OUTFIT_NVIDIA_DARING_ELITE_NAME",
+    "Description": "UI_UNLOCKABLE_OUTFIT_NVIDIA_DARING_ELITE_DESC",
+    "Image": "images/TacticalSims/unlockables/outfit_daring_elite.png",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": true,
+    "RequiredCheckpoint": "",
+    "IntelShop": false,
+    "UnlockableState": {
+      "Id": "ea14a3c7-8104-4074-a5b9-be4c70b83a06"
+    },
+    "RequiredLevel": 0,
+    "PriceCurrency": "Intel",
+    "PriceValue": 0,
+    "GrantedItems": [],
+    "Unlocks": [],
+    "Type": "outfit",
+    "Category": "casual"
+  },
+  {
+    "Title": "UI_UNLOCKABLE_OUTFIT_BURGERKING_DIAMOND_IN_THE_ROUGH_NAME",
+    "Description": "UI_UNLOCKABLE_OUTFIT_BURGERKING_DIAMOND_IN_THE_ROUGH_DESC",
+    "Image": "images/TacticalSims/unlockables/outfit_diamond_in_the_rough.png",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": false,
+    "RequiredCheckpoint": "",
+    "IntelShop": true,
+    "UnlockableState": {
+      "Id": "f70d597f-c08f-495e-818a-1e7b2eef2a74"
+    },
+    "RequiredLevel": 18,
+    "PriceCurrency": "Intel",
+    "PriceValue": 3000,
+    "GrantedItems": [],
+    "Unlocks": [],
+    "Type": "outfit",
+    "Category": "casual"
+  },
+  {
+    "Title": "UI_UNLOCKABLE_OUTFIT_COCACOLA_FIRST_CLASS_NAME",
+    "Description": "UI_UNLOCKABLE_OUTFIT_COCACOLA_FIRST_CLASS_DESC",
+    "Image": "images/TacticalSims/unlockables/outfit_cocacola_first_class.png",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": false,
+    "RequiredCheckpoint": "",
+    "IntelShop": true,
+    "UnlockableState": {
+      "Id": "61dfc815-f4d2-471b-a682-b930de58c53e"
+    },
+    "RequiredLevel": 15,
+    "PriceCurrency": "Intel",
+    "PriceValue": 0,
+    "GrantedItems": [],
+    "Unlocks": [
+      "8a9e3c6c-456d-43d7-bbf1-474518d67daf"
+    ],
+    "Type": "outfit",
+    "Category": "formal"
+  },
+  {
     "Title": "UI_UNLOCKABLE_OUTFIT_GENTLEMAN_OPERATOR_NAME",
     "Description": "UI_UNLOCKABLE_OUTFIT_GENTLEMAN_OPERATOR_DESC",
     "Image": "images/TacticalSims/unlockables/outfit_deluxe_gentleman_operator.png",
@@ -1108,6 +1220,28 @@
     "Category": "casual"
   },
   {
+    "Title": "UI_UNLOCKABLE_OUTFIT_WISHLIST_GILDED_TUXEDO_NAME",
+    "Description": "UI_UNLOCKABLE_OUTFIT_WISHLIST_GILDED_TUXEDO_DESC",
+    "Image": "images/TacticalSims/unlockables/outfit_wishlist_gilded_tuxedo.png",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": true,
+    "RequiredCheckpoint": "",
+    "IntelShop": false,
+    "UnlockableState": {
+      "Id": "1a4b9c17-1449-46bd-939c-97502ca828cd"
+    },
+    "RequiredLevel": 0,
+    "PriceCurrency": "Intel",
+    "PriceValue": 0,
+    "GrantedItems": [],
+    "Unlocks": [],
+    "Type": "outfit",
+    "Category": "formal"
+  },
+  {
     "Title": "UI_UNLOCKABLE_OUTFIT_CHALLENGE_IVY_OUTFIT_NAME",
     "Description": "UI_UNLOCKABLE_OUTFIT_CHALLENGE_IVY_OUTFIT_DESC",
     "Image": "images/TacticalSims/unlockables/outfit_track_suit.png",
@@ -1126,6 +1260,30 @@
     "PriceValue": 1,
     "GrantedItems": [],
     "Unlocks": [],
+    "Type": "outfit",
+    "Category": "casual"
+  },
+  {
+    "Title": "UI_UNLOCKABLE_OUTFIT_COCACOLA_LEASURE_BEAM_NAME",
+    "Description": "UI_UNLOCKABLE_OUTFIT_COCACOLA_LEASURE_BEAM_DESC",
+    "Image": "images/TacticalSims/unlockables/outfit_cocacola_leasure_beam.png",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": false,
+    "RequiredCheckpoint": "",
+    "IntelShop": true,
+    "UnlockableState": {
+      "Id": "c5f888a2-705d-4ba2-9071-0fd8d0173d35"
+    },
+    "RequiredLevel": 15,
+    "PriceCurrency": "Intel",
+    "PriceValue": 0,
+    "GrantedItems": [],
+    "Unlocks": [
+      "36784930-a717-400b-ba2a-8490dce1c6e3"
+    ],
     "Type": "outfit",
     "Category": "casual"
   },
@@ -1194,6 +1352,96 @@
     "Unlocks": [],
     "Type": "outfit",
     "Category": "formal"
+  },
+  {
+    "Title": "UI_UNLOCKABLE_OUTFIT_BURGERKING_MIDNIGHT_RAY_NAME",
+    "Description": "UI_UNLOCKABLE_OUTFIT_BURGERKING_MIDNIGHT_RAY_DESC",
+    "Image": "images/TacticalSims/unlockables/outfit_burgerking_midnight_ray.png",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": true,
+    "RequiredCheckpoint": "",
+    "IntelShop": false,
+    "UnlockableState": {
+      "Id": "0839a680-7535-480a-8bca-edd7b2df95d5"
+    },
+    "RequiredLevel": 0,
+    "PriceCurrency": "Intel",
+    "PriceValue": 0,
+    "GrantedItems": [],
+    "Unlocks": [],
+    "Type": "outfit",
+    "Category": "formal"
+  },
+  {
+    "Title": "UI_UNLOCKABLE_OUTFIT_COCACOLA_OBSERVANT_SPY_NAME",
+    "Description": "UI_UNLOCKABLE_OUTFIT_COCACOLA_OBSERVANT_SPY_DESC",
+    "Image": "images/TacticalSims/unlockables/outfit_cocacola_observant_spy.png",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": false,
+    "RequiredCheckpoint": "",
+    "IntelShop": true,
+    "UnlockableState": {
+      "Id": "3e89bca3-5600-450b-ae95-91d4bd9cf478"
+    },
+    "RequiredLevel": 19,
+    "PriceCurrency": "Intel",
+    "PriceValue": 0,
+    "GrantedItems": [],
+    "Unlocks": [
+      "a095d54d-4c25-407d-af74-62d7c70438c7"
+    ],
+    "Type": "outfit",
+    "Category": "formal"
+  },
+  {
+    "Title": "UI_UNLOCKABLE_OUTFIT_SIGN UP_ON_DUTY_NAME",
+    "Description": "UI_UNLOCKABLE_OUTFIT_SIGN UP_ON_DUTY_DESC",
+    "Image": "images/TacticalSims/unlockables/outfit_sign up_on_duty.png",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": true,
+    "RequiredCheckpoint": "",
+    "IntelShop": false,
+    "UnlockableState": {
+      "Id": "0045a618-3205-415d-bdce-82cf1a472b5b"
+    },
+    "RequiredLevel": 0,
+    "PriceCurrency": "Intel",
+    "PriceValue": 0,
+    "GrantedItems": [],
+    "Unlocks": [],
+    "Type": "outfit",
+    "Category": "tactical"
+  },
+  {
+    "Title": "UI_UNLOCKABLE_OUTFIT_WISHLIST_OPERATION_RIVERIA_NAME",
+    "Description": "UI_UNLOCKABLE_OUTFIT_WISHLIST_OPERATION_RIVERIA_DESC",
+    "Image": "images/TacticalSims/unlockables/outfit_whishlist_operation_riveria.png",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": true,
+    "RequiredCheckpoint": "",
+    "IntelShop": false,
+    "UnlockableState": {
+      "Id": "34e1bf66-9968-428f-8c48-5d64e3845990"
+    },
+    "RequiredLevel": 0,
+    "PriceCurrency": "Intel",
+    "PriceValue": 0,
+    "GrantedItems": [],
+    "Unlocks": [],
+    "Type": "outfit",
+    "Category": "casual"
   },
   {
     "Title": "UI_UNLOCKABLE_OUTFIT_DELUXE_OPERATIVE_OUTFIT_NAME",
@@ -1328,6 +1576,28 @@
     "Category": "tactical"
   },
   {
+    "Title": "UI_UNLOCKABLE_OUTFIT_WISHLIST_SAVANNA_BLOOM_NAME",
+    "Description": "UI_UNLOCKABLE_OUTFIT_WISHLIST_SAVANNA_BLOOM_DESC",
+    "Image": "images/TacticalSims/unlockables/outfit_whishlist_savanna_bloom.png",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": true,
+    "RequiredCheckpoint": "",
+    "IntelShop": false,
+    "UnlockableState": {
+      "Id": "71a00a18-69d8-4501-b71b-efa7845bb2ac"
+    },
+    "RequiredLevel": 0,
+    "PriceCurrency": "Intel",
+    "PriceValue": 0,
+    "GrantedItems": [],
+    "Unlocks": [],
+    "Type": "outfit",
+    "Category": "casual"
+  },
+  {
     "Title": "UI_UNLOCKABLE_OUTFIT_DELUXE_SKELETON_SUIT_FROM_SPECTRE_NAME",
     "Description": "UI_UNLOCKABLE_OUTFIT_DELUXE_SKELETON_SUIT_FROM_SPECTRE_DESC",
     "Image": "images/TacticalSims/unlockables/outfit_deluxe_skeleton_suit_from_spectre.png",
@@ -1392,6 +1662,50 @@
     "Unlocks": [],
     "Type": "outfit",
     "Category": "tactical"
+  },
+  {
+    "Title": "UI_UNLOCKABLE_OUTFIT_ULC_HERITAGE_TAILORING_NAME",
+    "Description": "UI_UNLOCKABLE_OUTFIT_ULC_HERITAGE_TAILORING_DESC",
+    "Image": "images/TacticalSims/unlockables/outfit_ulc_grey_standard.png",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": true,
+    "RequiredCheckpoint": "",
+    "IntelShop": false,
+    "UnlockableState": {
+      "Id": "225c1593-f7ba-4298-9ae9-afad098a73ef"
+    },
+    "RequiredLevel": 0,
+    "PriceCurrency": "Intel",
+    "PriceValue": 0,
+    "GrantedItems": [],
+    "Unlocks": [],
+    "Type": "outfit",
+    "Category": "formal"
+  },
+  {
+    "Title": "UI_UNLOCKABLE_OUTFIT_ULC_GREY_STANDARD_NAME",
+    "Description": "UI_UNLOCKABLE_OUTFIT_ULC_GREY_STANDARD_DESC",
+    "Image": "images/TacticalSims/unlockables/outfit_ulc_grey_standard_new.png",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": false,
+    "RequiredCheckpoint": "",
+    "IntelShop": true,
+    "UnlockableState": {
+      "Id": "185a5338-433f-42b2-937b-c216d58ee76f"
+    },
+    "RequiredLevel": 15,
+    "PriceCurrency": "Intel",
+    "PriceValue": 6000,
+    "GrantedItems": [],
+    "Unlocks": [],
+    "Type": "outfit",
+    "Category": "formal"
   },
   {
     "Title": "UI_UNLOCKABLE_WEAPON_INTEL_SHOP_AIRSTRIP_RIFLE_NAME",
@@ -1592,6 +1906,28 @@
     "Category": "pistol"
   },
   {
+    "Title": "UI_UNLOCKABLE_WEAPON_SKIN_SIGN UP_GILDED_WRAITH_NAME",
+    "Description": "UI_UNLOCKABLE_WEAPON_SKIN_SIGN UP_GILDED_WRAITH_DESC",
+    "Image": "images/TacticalSims/weapons/pngs/pistol-qpistol_gleaming_large.png",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": true,
+    "RequiredCheckpoint": "",
+    "IntelShop": false,
+    "UnlockableState": {
+      "Id": "9054de0f-40ea-43ca-ab12-65f9d412cadc"
+    },
+    "RequiredLevel": 0,
+    "PriceCurrency": "Intel",
+    "PriceValue": 0,
+    "GrantedItems": [],
+    "Unlocks": [],
+    "Type": "weapon_skin",
+    "Category": "pistol"
+  },
+  {
     "Title": "UI_UNLOCKABLE_WEAPON_INTEL_SHOP_TACSIM_SERVICEPISTOL_NAME",
     "Description": "UI_UNLOCKABLE_WEAPON_INTEL_SHOP_TACSIM_SERVICEPISTOL_DESC",
     "Image": "images/TacticalSims/weapons/pngs/pistol-servicepistol_tacsim-large.png",
@@ -1612,5 +1948,115 @@
     "Unlocks": [],
     "Type": "weapon_skin",
     "Category": "pistol"
+  },
+  {
+    "Title": "UI_WeaponNames_HeavyPistol_50cal_A",
+    "Description": "UI_WeaponNames_Desc_HeavyPistol_50cal_A",
+    "Image": "images/TacticalSims/weapons/pngs/HeavyPistol_50cal_A.png",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": false,
+    "RequiredCheckpoint": "",
+    "IntelShop": true,
+    "UnlockableState": {
+      "Id": "f86489f7-6601-4199-bff1-1d35e97ffa9c"
+    },
+    "RequiredLevel": 10,
+    "PriceCurrency": "Intel",
+    "PriceValue": 3000,
+    "GrantedItems": [],
+    "Unlocks": [],
+    "Type": "weapon",
+    "Category": "pistol"
+  },
+  {
+    "Title": "UI_WeaponNames_MachinePistol_HighRecoil_A",
+    "Description": "UI_WeaponNames_Desc_MachinePistol_HighRecoil_A",
+    "Image": "images/TacticalSims/weapons/pngs/MachinePistol_HighRecoil_A.png",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": false,
+    "RequiredCheckpoint": "",
+    "IntelShop": true,
+    "UnlockableState": {
+      "Id": "fd4f89b3-4b4c-4048-85d1-3d565c2a29db"
+    },
+    "RequiredLevel": 12,
+    "PriceCurrency": "Intel",
+    "PriceValue": 3000,
+    "GrantedItems": [],
+    "Unlocks": [],
+    "Type": "weapon",
+    "Category": "pistol"
+  },
+  {
+    "Title": "UI_WeaponNames_SMG_Silenced_A",
+    "Description": "UI_WeaponNames_Desc_SMG_Silenced_A",
+    "Image": "images/TacticalSims/weapons/pngs/SMG_Silenced_A.png",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": false,
+    "RequiredCheckpoint": "",
+    "IntelShop": true,
+    "UnlockableState": {
+      "Id": "73827628-c63d-4152-a4ad-a089b2218b38"
+    },
+    "RequiredLevel": 16,
+    "PriceCurrency": "Intel",
+    "PriceValue": 3000,
+    "GrantedItems": [],
+    "Unlocks": [],
+    "Type": "weapon",
+    "Category": "smg"
+  },
+  {
+    "Title": "UI_UNLOCKABLE_WEAPON_INTEL_SHOP_RIFLE_SQUIRE_NAME",
+    "Description": "UI_UNLOCKABLE_WEAPON_INTEL_SHOP_RIFLE_SQUIRE_DESC",
+    "Image": "images/TacticalSims/weapons/pngs/rifle-squire-large.png",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": false,
+    "RequiredCheckpoint": "",
+    "IntelShop": true,
+    "UnlockableState": {
+      "Id": "59e93723-2543-44e6-9290-e196e1ec45ec"
+    },
+    "RequiredLevel": 18,
+    "PriceCurrency": "Intel",
+    "PriceValue": 4000,
+    "GrantedItems": [],
+    "Unlocks": [],
+    "Type": "weapon",
+    "Category": "rifle"
+  },
+  {
+    "Title": "UI_UNLOCKABLE_WEAPON_INTEL_SHOP_SHOTGUN_SEMI_NAME",
+    "Description": "UI_UNLOCKABLE_WEAPON_INTEL_SHOP_SHOTGUN_SEMI_DESC",
+    "Image": "images/TacticalSims/weapons/pngs/shotgun-Storm_12_Gauge-large.png",
+    "Comment": "",
+    "HighResImage": "",
+    "FeaturedImage": "",
+    "IsFeatured": false,
+    "IsNew": false,
+    "RequiredCheckpoint": "",
+    "IntelShop": true,
+    "UnlockableState": {
+      "Id": "28c84553-8bc4-4b53-87aa-4a59692c927b"
+    },
+    "RequiredLevel": 18,
+    "PriceCurrency": "Intel",
+    "PriceValue": 6000,
+    "GrantedItems": [],
+    "Unlocks": [],
+    "Type": "weapon",
+    "Category": "shotgun"
   }
 ]

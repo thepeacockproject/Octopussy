@@ -1,0 +1,39 @@
+{
+  "id": "1b843de3-3d62-4ff1-b016-18930e4fb983",
+  "Gameplay": {
+    "Checkpoint": "Pepper_Pillbug_Escalation_Tier2",
+    "Tags": [
+      "online_global",
+      "pepper_pillbug"
+    ],
+    "Type": 1,
+    "Rewards": {
+      "Xp": 0,
+      "Intel": 200,
+      "Unlockables": []
+    },
+    "RequirementTags": "",
+    "RequiredCheckpoint": "Sunflower_Cine_Start",
+    "Entitlements": []
+  },
+  "Ui": {
+    "Title": "Pepper_Pillbug_Tier02_Name",
+    "Image": "images/tacticalsims/escalations/pepper/s_pepper_pillbug_tier02.jpg",
+    "HighResImage": "images/tacticalsims/escalations/pepper/pepper_pillbug_tier02.jpg",
+    "Description": "Pepper_Pillbug_Tier02_Desc",
+    "Location": "Pepper_Pillbug_Location_Name",
+    "Goal": "",
+    "Objectives": [
+      "Pepper_Pillbug_Goal_Name"
+    ],
+    "Requirements": [],
+    "ShortDescription": ""
+  },
+  "Ugc": {
+    "Objectives": []
+  },
+  "Group": {
+    "Parent": "8a1acef7-8157-4d2c-bc65-04c6b145e4c8",
+    "Children": null
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "8a1acef7-8157-4d2c-bc65-04c6b145e4c8",
+  "Gameplay": {
+    "Checkpoint": "PepperPillbug_Escalation",
+    "Tags": [
+      "online_global",
+      "pepper_pillbug"
+    ],
+    "Type": 1,
+    "Rewards": {
+      "Xp": 0,
+      "Intel": 0,
+      "Unlockables": []
+    },
+    "RequirementTags": "",
+    "RequiredCheckpoint": "",
+    "Entitlements": []
+  },
+  "Ui": {
+    "Title": "Pepper_Pillbug_Name",
+    "Image": "images/tacticalsims/escalations/pepper/s_pepper_pillbug.jpg",
+    "HighResImage": "images/tacticalsims/escalations/pepper/pepper_pillbug.jpg",
+    "Description": "Pepper_Pillbug_Desc",
+    "Location": "Pepper_Pillbug_Location_Name",
+    "Goal": "",
+    "Objectives": [
+      "Pepper_Pillbug_Goal_Name"
+    ],
+    "Requirements": [],
+    "ShortDescription": ""
+  },
+  "Ugc": {
+    "Objectives": []
+  },
+  "Group": {
+    "Parent": null,
+    "Children": [
+      "1f794ee9-e46d-45b0-9f90-d4b65670c084",
+      "1b843de3-3d62-4ff1-b016-18930e4fb983",
+      "cba19b9b-b422-481c-a116-a61c16ae4e97"
+    ]
+  }
+}

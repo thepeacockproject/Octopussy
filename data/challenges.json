@@ -6081,8 +6081,8 @@
         "peppercricket",
         "easy_xp_intel"
       ],
-      "Image": "images/tacticalsims/escalations/pepper/s_pepper_cricket_tier01.jpg",
-      "HighResImage": "images/tacticalsims/escalations/pepper/pepper_cricket_tier01.jpg",
+      "Image": "images/tacticalsims/escalations/pepper/s_pepper_cricket_challenge_tier01.jpg",
+      "HighResImage": "images/tacticalsims/escalations/pepper/pepper_cricket_challenge_tier01.jpg",
       "Rewards": {
         "Xp": 500,
         "Intel": 1000,
@@ -6106,13 +6106,13 @@
       "Id": "0a8ea117-cf9a-430c-949c-2bb3d5abf753",
       "Tags": [
         "peppercricket",
-        "easy_xp_intel"
+        "medium_xp_intel"
       ],
-      "Image": "images/tacticalsims/escalations/pepper/s_pepper_cricket_tier02.jpg",
-      "HighResImage": "images/tacticalsims/escalations/pepper/pepper_cricket_tier02.jpg",
+      "Image": "images/tacticalsims/escalations/pepper/s_pepper_cricket_challenge_tier02.jpg",
+      "HighResImage": "images/tacticalsims/escalations/pepper/pepper_cricket_challenge_tier02.jpg",
       "Rewards": {
-        "Xp": 500,
-        "Intel": 1000,
+        "Xp": 750,
+        "Intel": 1400,
         "Unlockables": []
       },
       "IsSpoiler": false,
@@ -6135,11 +6135,38 @@
         "peppercricket",
         "medium_xp_intel"
       ],
-      "Image": "images/tacticalsims/escalations/pepper/s_pepper_cricket_tier03.jpg",
-      "HighResImage": "images/tacticalsims/escalations/pepper/pepper_cricket_tier03.jpg",
+      "Image": "images/tacticalsims/escalations/pepper/s_pepper_cricket_challenge_tier03.jpg",
+      "HighResImage": "images/tacticalsims/escalations/pepper/pepper_cricket_challenge_tier03.jpg",
       "Rewards": {
         "Xp": 750,
         "Intel": 1400,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "81391326-6ec7-482c-b691-4a711e29fb11",
+      "Name": "PEPPER_CRICKET_COMPLETEESCALATION_TITLE",
+      "Description": "PEPPER_CRICKET_COMPLETEESCALATION_DESC"
+    },
+    "State": {
+      "Id": "81391326-6ec7-482c-b691-4a711e29fb11",
+      "ProgressMax": 3
+    },
+    "KntDefinition": {
+      "Id": "81391326-6ec7-482c-b691-4a711e29fb11",
+      "Tags": [
+        "peppercricket",
+        "hard_xp_intel"
+      ],
+      "Image": "images/tacticalsims/escalations/pepper/s_pepper_cricket_challenge_completeescalation.jpg",
+      "HighResImage": "images/tacticalsims/escalations/pepper/pepper_cricket_challenge_completeescalation.jpg",
+      "Rewards": {
+        "Xp": 1000,
+        "Intel": 2000,
         "Unlockables": []
       },
       "IsSpoiler": false,
@@ -6175,33 +6202,6 @@
   },
   {
     "Definition": {
-      "Id": "81391326-6ec7-482c-b691-4a711e29fb11",
-      "Name": "PEPPER_CRICKET_COMPLETEESCALATION_TITLE",
-      "Description": "PEPPER_CRICKET_COMPLETEESCALATION_DESC"
-    },
-    "State": {
-      "Id": "81391326-6ec7-482c-b691-4a711e29fb11",
-      "ProgressMax": 3
-    },
-    "KntDefinition": {
-      "Id": "81391326-6ec7-482c-b691-4a711e29fb11",
-      "Tags": [
-        "peppercricket",
-        "hard_xp_intel"
-      ],
-      "Image": "images/tacticalsims/escalations/pepper/s_pepper_cricket.jpg",
-      "HighResImage": "images/tacticalsims/escalations/pepper/pepper_cricket.jpg",
-      "Rewards": {
-        "Xp": 1000,
-        "Intel": 2000,
-        "Unlockables": []
-      },
-      "IsSpoiler": false,
-      "SpoilerRequiredCheckpoint": ""
-    }
-  },
-  {
-    "Definition": {
       "Id": "ef8f610e-f06b-427f-abc4-721be52eedf5",
       "Name": "PEPPER_CRICKET_UNARMED_TITLE",
       "Description": "PEPPER_CRICKET_UNARMED_DESC"
@@ -6214,13 +6214,13 @@
       "Id": "ef8f610e-f06b-427f-abc4-721be52eedf5",
       "Tags": [
         "peppercricket",
-        "medium_xp_intel"
+        "easy_xp_intel"
       ],
       "Image": "images/tacticalsims/escalations/pepper/s_pepper_cricket_challenge_unarmed.jpg",
       "HighResImage": "images/tacticalsims/escalations/pepper/pepper_cricket_challenge_unarmed.jpg",
       "Rewards": {
-        "Xp": 750,
-        "Intel": 1400,
+        "Xp": 500,
+        "Intel": 1000,
         "Unlockables": []
       },
       "IsSpoiler": false,
@@ -6268,13 +6268,13 @@
       "Id": "c1656c21-ce8b-46e3-8e09-272b43564ad2",
       "Tags": [
         "peppercricket",
-        "medium_xp_intel"
+        "hard_xp_intel"
       ],
-      "Image": "images/tacticalsims/escalations/pepper/s_pepper_cricket_nogadgets.jpg",
-      "HighResImage": "images/tacticalsims/escalations/pepper/pepper_cricket_nogadgets.jpg",
+      "Image": "images/tacticalsims/escalations/pepper/s_pepper_cricket_challenge_nogadgets.jpg",
+      "HighResImage": "images/tacticalsims/escalations/pepper/pepper_cricket_challenge_nogadgets.jpg",
       "Rewards": {
-        "Xp": 750,
-        "Intel": 1400,
+        "Xp": 1000,
+        "Intel": 2000,
         "Unlockables": []
       },
       "IsSpoiler": false,
@@ -6295,13 +6295,13 @@
       "Id": "93d029dc-4f97-4ee3-a7ec-5490dc472152",
       "Tags": [
         "peppercricket",
-        "easy_xp_intel"
+        "medium_xp_intel"
       ],
-      "Image": "images/tacticalsims/escalations/pepper/s_pepper_cricket_disconnected.jpg",
-      "HighResImage": "images/tacticalsims/escalations/pepper/pepper_cricket_disconnected.jpg",
+      "Image": "images/tacticalsims/escalations/pepper/s_pepper_cricket_challenge_disconnected.jpg",
+      "HighResImage": "images/tacticalsims/escalations/pepper/pepper_cricket_challenge_disconnected.jpg",
       "Rewards": {
-        "Xp": 500,
-        "Intel": 1000,
+        "Xp": 750,
+        "Intel": 1400,
         "Unlockables": []
       },
       "IsSpoiler": false,
@@ -6324,8 +6324,8 @@
         "peppercricket",
         "easy_xp_intel"
       ],
-      "Image": "images/tacticalsims/escalations/pepper/s_pepper_cricket_copythat.jpg",
-      "HighResImage": "images/tacticalsims/escalations/pepper/pepper_cricket_copythat.jpg",
+      "Image": "images/tacticalsims/escalations/pepper/s_pepper_cricket_challenge_copythat.jpg",
+      "HighResImage": "images/tacticalsims/escalations/pepper/pepper_cricket_challenge_copythat.jpg",
       "Rewards": {
         "Xp": 500,
         "Intel": 1000,
@@ -6349,13 +6349,13 @@
       "Id": "b8b65c84-af98-44a4-a841-6fe4a4162adf",
       "Tags": [
         "peppercricket",
-        "easy_xp_intel"
+        "medium_xp_intel"
       ],
-      "Image": "images/tacticalsims/escalations/pepper/s_pepper_cricket_firehazard.jpg",
-      "HighResImage": "images/tacticalsims/escalations/pepper/pepper_cricket_firehazard.jpg",
+      "Image": "images/tacticalsims/escalations/pepper/s_pepper_cricket_challenge_firehazard.jpg",
+      "HighResImage": "images/tacticalsims/escalations/pepper/pepper_cricket_challenge_firehazard.jpg",
       "Rewards": {
-        "Xp": 500,
-        "Intel": 1000,
+        "Xp": 750,
+        "Intel": 1400,
         "Unlockables": []
       },
       "IsSpoiler": false,
@@ -6378,8 +6378,8 @@
         "pepper_pillbug",
         "easy_xp_intel"
       ],
-      "Image": "images/tacticalsims/escalations/pepper/s_pepper_pillbug_tier01.jpg",
-      "HighResImage": "images/tacticalsims/escalations/pepper/pepper_pillbug_tier01.jpg",
+      "Image": "images/tacticalsims/escalations/pepper/s_pepper_pillbug_challenge_tier01.jpg",
+      "HighResImage": "images/tacticalsims/escalations/pepper/pepper_pillbug_challenge_tier01.jpg",
       "Rewards": {
         "Xp": 500,
         "Intel": 1000,
@@ -6403,13 +6403,13 @@
       "Id": "5f330a38-988a-4536-b390-15bb6a79f335",
       "Tags": [
         "pepper_pillbug",
-        "easy_xp_intel"
+        "medium_xp_intel"
       ],
-      "Image": "images/tacticalsims/escalations/pepper/s_pepper_pillbug_tier02.jpg",
-      "HighResImage": "images/tacticalsims/escalations/pepper/pepper_pillbug_tier02.jpg",
+      "Image": "images/tacticalsims/escalations/pepper/s_pepper_pillbug_challenge_tier02.jpg",
+      "HighResImage": "images/tacticalsims/escalations/pepper/pepper_pillbug_challenge_tier02.jpg",
       "Rewards": {
-        "Xp": 500,
-        "Intel": 1000,
+        "Xp": 750,
+        "Intel": 1400,
         "Unlockables": []
       },
       "IsSpoiler": false,
@@ -6432,8 +6432,8 @@
         "pepper_pillbug",
         "medium_xp_intel"
       ],
-      "Image": "images/tacticalsims/escalations/pepper/s_pepper_pillbug_tier03.jpg",
-      "HighResImage": "images/tacticalsims/escalations/pepper/pepper_pillbug_tier03.jpg",
+      "Image": "images/tacticalsims/escalations/pepper/s_pepper_pillbug_challenge_tier03.jpg",
+      "HighResImage": "images/tacticalsims/escalations/pepper/pepper_pillbug_challenge_tier03.jpg",
       "Rewards": {
         "Xp": 750,
         "Intel": 1400,
@@ -6486,8 +6486,8 @@
         "pepper_pillbug",
         "hard_xp_intel"
       ],
-      "Image": "images/tacticalsims/escalations/pepper/s_pepper_pillbug.jpg",
-      "HighResImage": "images/tacticalsims/escalations/pepper/pepper_pillbug.jpg",
+      "Image": "images/tacticalsims/escalations/pepper/s_pepper_pillbug_challenge_completeescalation.jpg",
+      "HighResImage": "images/tacticalsims/escalations/pepper/pepper_pillbug_challenge_completeescalation.jpg",
       "Rewards": {
         "Xp": 1000,
         "Intel": 2000,
@@ -6499,25 +6499,25 @@
   },
   {
     "Definition": {
-      "Id": "2bc5575a-d2ba-4fa8-be20-c8a2b4c413d0",
-      "Name": "PEPPER_PILLBUG_RECEPTION_TITLE",
-      "Description": "PEPPER_PILLBUG_RECEPTION_DESC"
+      "Id": "e082fefb-ebfe-4295-b1ce-d539bd0313e4",
+      "Name": "PEPPER_PILLBUG_AHEADOFTHECURVE_TITLE",
+      "Description": "PEPPER_PILLBUG_AHEADOFTHECURVE_DESC"
     },
     "State": {
-      "Id": "2bc5575a-d2ba-4fa8-be20-c8a2b4c413d0",
+      "Id": "e082fefb-ebfe-4295-b1ce-d539bd0313e4",
       "ProgressMax": 1
     },
     "KntDefinition": {
-      "Id": "2bc5575a-d2ba-4fa8-be20-c8a2b4c413d0",
+      "Id": "e082fefb-ebfe-4295-b1ce-d539bd0313e4",
       "Tags": [
         "pepper_pillbug",
-        "easy_xp_intel"
+        "hard_xp_intel"
       ],
-      "Image": "images/tacticalsims/escalations/pepper/s_pepper_pillbug_challenge_receptionsclosed.jpg",
-      "HighResImage": "images/tacticalsims/escalations/pepper/pepper_pillbug_challenge_receptionsclosed.jpg",
+      "Image": "images/tacticalsims/escalations/pepper/s_pepper_pillbug_challenge_aheadofthecurve.jpg",
+      "HighResImage": "images/tacticalsims/escalations/pepper/pepper_pillbug_challenge_aheadofthecurve.jpg",
       "Rewards": {
-        "Xp": 500,
-        "Intel": 1000,
+        "Xp": 1000,
+        "Intel": 2000,
         "Unlockables": []
       },
       "IsSpoiler": false,
@@ -6538,13 +6538,13 @@
       "Id": "e37cf338-0568-43a0-bba7-874f44bae1b1",
       "Tags": [
         "pepper_pillbug",
-        "easy_xp_intel"
+        "medium_xp_intel"
       ],
-      "Image": "images/tacticalsims/escalations/pepper/s_pepper_pillbug_challenge_givemeabreak.jpg",
-      "HighResImage": "images/tacticalsims/escalations/pepper/pepper_pillbug_challenge_givemeabreak.jpg",
+      "Image": "images/tacticalsims/escalations/pepper/s_pepper_pillbug_challenge_noseetv.jpg",
+      "HighResImage": "images/tacticalsims/escalations/pepper/pepper_pillbug_challenge_noseetv.jpg",
       "Rewards": {
-        "Xp": 500,
-        "Intel": 1000,
+        "Xp": 750,
+        "Intel": 1400,
         "Unlockables": []
       },
       "IsSpoiler": false,
@@ -6553,22 +6553,22 @@
   },
   {
     "Definition": {
-      "Id": "009abd94-090d-49dc-bfe6-f8633d52eb76",
-      "Name": "PEPPER_PILLBUG_ARMEDFORCES_TITLE",
-      "Description": "PEPPER_PILLBUG_ARMEDFORCES_DESC"
+      "Id": "dcc7a59c-b66d-4c97-b5f7-0589473c6404",
+      "Name": "PEPPER_PILLBUG_WAYFOURTH_TITLE",
+      "Description": "PEPPER_PILLBUG_WAYFOURTH_DESC"
     },
     "State": {
-      "Id": "009abd94-090d-49dc-bfe6-f8633d52eb76",
+      "Id": "dcc7a59c-b66d-4c97-b5f7-0589473c6404",
       "ProgressMax": 1
     },
     "KntDefinition": {
-      "Id": "009abd94-090d-49dc-bfe6-f8633d52eb76",
+      "Id": "dcc7a59c-b66d-4c97-b5f7-0589473c6404",
       "Tags": [
         "pepper_pillbug",
         "easy_xp_intel"
       ],
-      "Image": "images/tacticalsims/escalations/pepper/s_pepper_pillbug_challenge_bringiton.jpg",
-      "HighResImage": "images/tacticalsims/escalations/pepper/pepper_pillbug_challenge_bringiton.jpg",
+      "Image": "images/tacticalsims/escalations/pepper/s_pepper_pillbug_challenge_wayfourth.jpg",
+      "HighResImage": "images/tacticalsims/escalations/pepper/pepper_pillbug_challenge_wayfourth.jpg",
       "Rewards": {
         "Xp": 500,
         "Intel": 1000,
@@ -6599,6 +6599,60 @@
       "Rewards": {
         "Xp": 750,
         "Intel": 1400,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "fc4fdde0-0c8b-4f91-b6c5-d4de78d8a312",
+      "Name": "PEPPER_PILLBUG_FIRESTARTER_TITLE",
+      "Description": "PEPPER_PILLBUG_FIRESTARTER_DESC"
+    },
+    "State": {
+      "Id": "fc4fdde0-0c8b-4f91-b6c5-d4de78d8a312",
+      "ProgressMax": 1
+    },
+    "KntDefinition": {
+      "Id": "fc4fdde0-0c8b-4f91-b6c5-d4de78d8a312",
+      "Tags": [
+        "pepper_pillbug",
+        "easy_xp_intel"
+      ],
+      "Image": "images/tacticalsims/escalations/pepper/s_pepper_pillbug_challenge_firestarter.jpg",
+      "HighResImage": "images/tacticalsims/escalations/pepper/pepper_pillbug_challenge_firestarter.jpg",
+      "Rewards": {
+        "Xp": 500,
+        "Intel": 1000,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "009abd94-090d-49dc-bfe6-f8633d52eb76",
+      "Name": "PEPPER_PILLBUG_NEVERSPOTTED_TITLE",
+      "Description": "PEPPER_PILLBUG_NEVERSPOTTED_DESC"
+    },
+    "State": {
+      "Id": "009abd94-090d-49dc-bfe6-f8633d52eb76",
+      "ProgressMax": 1
+    },
+    "KntDefinition": {
+      "Id": "009abd94-090d-49dc-bfe6-f8633d52eb76",
+      "Tags": [
+        "pepper_pillbug",
+        "hard_xp_intel"
+      ],
+      "Image": "images/tacticalsims/escalations/pepper/s_pepper_pillbug_challenge_neverspotted.jpg",
+      "HighResImage": "images/tacticalsims/escalations/pepper/pepper_pillbug_challenge_neverspotted.jpg",
+      "Rewards": {
+        "Xp": 1000,
+        "Intel": 2000,
         "Unlockables": []
       },
       "IsSpoiler": false,
@@ -7890,8 +7944,8 @@
         "magnolia_jewelbeetle",
         "hard_xp_intel"
       ],
-      "Image": "",
-      "HighResImage": "",
+      "Image": "images/tacticalsims/operations/magnolia/challenges/jewelbeetle_challenge_s_unseen.png",
+      "HighResImage": "images/tacticalsims/operations/magnolia/challenges/jewelbeetle_challenge_unseen.png",
       "Rewards": {
         "Xp": 1000,
         "Intel": 2000,
@@ -7917,8 +7971,8 @@
         "magnolia_jewelbeetle",
         "hard_xp_intel"
       ],
-      "Image": "",
-      "HighResImage": "",
+      "Image": "images/tacticalsims/operations/magnolia/challenges/jewelbeetle_challenge_s_pacifist.png",
+      "HighResImage": "images/tacticalsims/operations/magnolia/challenges/jewelbeetle_challenge_pacifist.png",
       "Rewards": {
         "Xp": 1000,
         "Intel": 2000,
@@ -7944,35 +7998,8 @@
         "magnolia_jewelbeetle",
         "easy_xp_intel"
       ],
-      "Image": "",
-      "HighResImage": "",
-      "Rewards": {
-        "Xp": 500,
-        "Intel": 1000,
-        "Unlockables": []
-      },
-      "IsSpoiler": false,
-      "SpoilerRequiredCheckpoint": ""
-    }
-  },
-  {
-    "Definition": {
-      "Id": "2c38a480-0e6b-4786-9b95-574b474c4b2d",
-      "Name": "MAGNOLIA_JEWELBEETLE_LOOKWHATYOUDID_NAME",
-      "Description": "MAGNOLIA_JEWELBEETLE_LOOKWHATYOUDID_DESC"
-    },
-    "State": {
-      "Id": "2c38a480-0e6b-4786-9b95-574b474c4b2d",
-      "ProgressMax": 1
-    },
-    "KntDefinition": {
-      "Id": "2c38a480-0e6b-4786-9b95-574b474c4b2d",
-      "Tags": [
-        "magnolia_jewelbeetle",
-        "easy_xp_intel"
-      ],
-      "Image": "",
-      "HighResImage": "",
+      "Image": "images/tacticalsims/operations/magnolia/challenges/jewelbeetle_challenge_s_green_fingers_v2.png",
+      "HighResImage": "images/tacticalsims/operations/magnolia/challenges/jewelbeetle_challenge_green_fingers_v2.png",
       "Rewards": {
         "Xp": 500,
         "Intel": 1000,
@@ -7998,8 +8025,8 @@
         "magnolia_jewelbeetle",
         "medium_xp_intel"
       ],
-      "Image": "",
-      "HighResImage": "",
+      "Image": "images/tacticalsims/operations/magnolia/challenges/jewelbeetle_challenge_s_false_alarm.png",
+      "HighResImage": "images/tacticalsims/operations/magnolia/challenges/jewelbeetle_challenge_false_alarm.png",
       "Rewards": {
         "Xp": 750,
         "Intel": 1400,
@@ -8025,6 +8052,114 @@
         "magnolia_jewelbeetle",
         "easy_xp_intel"
       ],
+      "Image": "images/tacticalsims/operations/magnolia/challenges/jewelbeetle_challenge_s_jungle_heist.png",
+      "HighResImage": "images/tacticalsims/operations/magnolia/challenges/jewelbeetle_challenge_jungle_heist.png",
+      "Rewards": {
+        "Xp": 500,
+        "Intel": 1000,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "8ce1262b-6040-4daa-bd19-a336bac20632",
+      "Name": "MAGNOLIA_JEWELBEETLE_MASTERY_NAME",
+      "Description": "MAGNOLIA_JEWELBEETLE_MASTERY_DESC"
+    },
+    "State": {
+      "Id": "8ce1262b-6040-4daa-bd19-a336bac20632",
+      "ProgressMax": 7
+    },
+    "KntDefinition": {
+      "Id": "8ce1262b-6040-4daa-bd19-a336bac20632",
+      "Tags": [
+        "magnolia_jewelbeetle",
+        "hard_xp_intel"
+      ],
+      "Image": "images/tacticalsims/operations/magnolia/challenges/jewelbeetle_challenge_s_master_of_the_jungle.png",
+      "HighResImage": "images/tacticalsims/operations/magnolia/challenges/jewelbeetle_challenge_master_of_the_jungle.png",
+      "Rewards": {
+        "Xp": 1000,
+        "Intel": 2000,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "3b62cef0-e9d6-4600-8266-261d980706d7",
+      "Name": "MAGNOLIA_JEWELBEETLE_POOLPARTY_NAME",
+      "Description": "MAGNOLIA_JEWELBEETLE_POOLPARTY_DESC"
+    },
+    "State": {
+      "Id": "3b62cef0-e9d6-4600-8266-261d980706d7",
+      "ProgressMax": 1
+    },
+    "KntDefinition": {
+      "Id": "3b62cef0-e9d6-4600-8266-261d980706d7",
+      "Tags": [
+        "magnolia_jewelbeetle",
+        "easy_xp_intel"
+      ],
+      "Image": "images/tacticalsims/operations/magnolia/challenges/jewelbeetle_challenge_s_pool_party.png",
+      "HighResImage": "images/tacticalsims/operations/magnolia/challenges/jewelbeetle_challenge_pool_party.png",
+      "Rewards": {
+        "Xp": 500,
+        "Intel": 1000,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "682785cb-ac79-4bbc-a90f-8e55c0b2b433",
+      "Name": "MAGNOLIA_JEWELBEETLE_EXPEDIENTEXTRACTION_NAME",
+      "Description": "MAGNOLIA_JEWELBEETLE_EXPEDIENTEXTRACTION_DESC"
+    },
+    "State": {
+      "Id": "682785cb-ac79-4bbc-a90f-8e55c0b2b433",
+      "ProgressMax": 1
+    },
+    "KntDefinition": {
+      "Id": "682785cb-ac79-4bbc-a90f-8e55c0b2b433",
+      "Tags": [
+        "magnolia_jewelbeetle",
+        "medium_xp_intel"
+      ],
+      "Image": "images/tacticalsims/operations/magnolia/challenges/jewelbeetle_challenge_s_expedient_extraction.png",
+      "HighResImage": "images/tacticalsims/operations/magnolia/challenges/jewelbeetle_challenge_expedient_extraction.png",
+      "Rewards": {
+        "Xp": 750,
+        "Intel": 1400,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "0d6b1edc-ab1c-4f24-aedb-e6413b429517",
+      "Name": "IVY_ALDERFLY_TIER1_COMPLETION_NAME",
+      "Description": "IVY_ALDERFLY_TIER1_COMPLETION_DESC"
+    },
+    "State": {
+      "Id": "0d6b1edc-ab1c-4f24-aedb-e6413b429517",
+      "ProgressMax": 1
+    },
+    "KntDefinition": {
+      "Id": "0d6b1edc-ab1c-4f24-aedb-e6413b429517",
+      "Tags": [
+        "ivy_alderfly",
+        "easy_xp_intel"
+      ],
       "Image": "",
       "HighResImage": "",
       "Rewards": {
@@ -8038,18 +8173,72 @@
   },
   {
     "Definition": {
-      "Id": "8ce1262b-6040-4daa-bd19-a336bac20632",
-      "Name": "ORCHID_SPRINGTAIL_MASTERY_NAME",
-      "Description": "ORCHID_SPRINGTAIL_MASTERY_DESC"
+      "Id": "cac2f354-835d-4d7f-aa7a-f0910209d6d6",
+      "Name": "ORCHID_SPRINGTAIL_TIER2_COMPLETION_NAME",
+      "Description": "ORCHID_SPRINGTAIL_TIER2_COMPLETION_DESC"
     },
     "State": {
-      "Id": "8ce1262b-6040-4daa-bd19-a336bac20632",
-      "ProgressMax": 6
+      "Id": "cac2f354-835d-4d7f-aa7a-f0910209d6d6",
+      "ProgressMax": 1
     },
     "KntDefinition": {
-      "Id": "8ce1262b-6040-4daa-bd19-a336bac20632",
+      "Id": "cac2f354-835d-4d7f-aa7a-f0910209d6d6",
       "Tags": [
-        "magnolia_jewelbeetle",
+        "ivy_alderfly",
+        "medium_xp_intel"
+      ],
+      "Image": "images/tacticalsims/escalations/orchid/s_orchid_springtail_challenge_tier02.jpg",
+      "HighResImage": "images/tacticalsims/escalations/orchid/orchid_springtail_challenge_tier02.jpg",
+      "Rewards": {
+        "Xp": 750,
+        "Intel": 1400,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "cd7fcc21-2be6-4371-a301-a9f4dcccd919",
+      "Name": "IVY_ALDERFLY_TIER3_COMPLETION_NAME",
+      "Description": "IVY_ALDERFLY_TIER3_COMPLETION_DESC"
+    },
+    "State": {
+      "Id": "cd7fcc21-2be6-4371-a301-a9f4dcccd919",
+      "ProgressMax": 1
+    },
+    "KntDefinition": {
+      "Id": "cd7fcc21-2be6-4371-a301-a9f4dcccd919",
+      "Tags": [
+        "ivy_alderfly",
+        "medium_xp_intel"
+      ],
+      "Image": "",
+      "HighResImage": "",
+      "Rewards": {
+        "Xp": 750,
+        "Intel": 1400,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "2cfa6044-fd03-4202-baef-e6f6f2f70ee5",
+      "Name": "IVY_ALDERFLY_COMPLETION_NAME",
+      "Description": "IVY_ALDERFLY_COMPLETION_DESC"
+    },
+    "State": {
+      "Id": "2cfa6044-fd03-4202-baef-e6f6f2f70ee5",
+      "ProgressMax": 3
+    },
+    "KntDefinition": {
+      "Id": "2cfa6044-fd03-4202-baef-e6f6f2f70ee5",
+      "Tags": [
+        "ivy_alderfly",
         "hard_xp_intel"
       ],
       "Image": "",
@@ -8057,6 +8246,303 @@
       "Rewards": {
         "Xp": 1000,
         "Intel": 2000,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "fe1a859f-e3b7-4381-8d9a-cebe7c7358e6",
+      "Name": "IVY_ALDERFLY_STAYPUT_NAME",
+      "Description": "IVY_ALDERFLY_STAYPUT_DESC"
+    },
+    "State": {
+      "Id": "fe1a859f-e3b7-4381-8d9a-cebe7c7358e6",
+      "ProgressMax": 1
+    },
+    "KntDefinition": {
+      "Id": "fe1a859f-e3b7-4381-8d9a-cebe7c7358e6",
+      "Tags": [
+        "ivy_alderfly",
+        "hard_xp_intel"
+      ],
+      "Image": "",
+      "HighResImage": "",
+      "Rewards": {
+        "Xp": 1000,
+        "Intel": 2000,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "41a92d5d-c099-4bbf-96da-0a9f4ee71ebd",
+      "Name": "IVY_ALDERFLY_LIGHTSOUT_NAME",
+      "Description": "IVY_ALDERFLY_LIGHTSOUT_DESC"
+    },
+    "State": {
+      "Id": "41a92d5d-c099-4bbf-96da-0a9f4ee71ebd",
+      "ProgressMax": 1
+    },
+    "KntDefinition": {
+      "Id": "41a92d5d-c099-4bbf-96da-0a9f4ee71ebd",
+      "Tags": [
+        "ivy_alderfly",
+        "easy_xp_intel"
+      ],
+      "Image": "",
+      "HighResImage": "",
+      "Rewards": {
+        "Xp": 500,
+        "Intel": 1000,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "4fb4f577-d8b4-4afe-aded-5fff37fc9ef4",
+      "Name": "IVY_ALDERFLY_SNIPETHIS_NAME",
+      "Description": "IVY_ALDERFLY_SNIPETHIS_DESC"
+    },
+    "State": {
+      "Id": "4fb4f577-d8b4-4afe-aded-5fff37fc9ef4",
+      "ProgressMax": 1
+    },
+    "KntDefinition": {
+      "Id": "4fb4f577-d8b4-4afe-aded-5fff37fc9ef4",
+      "Tags": [
+        "ivy_alderfly",
+        "medium_xp_intel"
+      ],
+      "Image": "",
+      "HighResImage": "",
+      "Rewards": {
+        "Xp": 750,
+        "Intel": 1400,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "bdc613a0-36f0-4427-9bc9-1617968c3a9d",
+      "Name": "IVY_ALDERFLY_MASTERY_NAME",
+      "Description": "IVY_ALDERFLY_MASTERY_DESC"
+    },
+    "State": {
+      "Id": "bdc613a0-36f0-4427-9bc9-1617968c3a9d",
+      "ProgressMax": 6
+    },
+    "KntDefinition": {
+      "Id": "bdc613a0-36f0-4427-9bc9-1617968c3a9d",
+      "Tags": [
+        "ivy_alderfly",
+        "hard_xp_intel"
+      ],
+      "Image": "",
+      "HighResImage": "",
+      "Rewards": {
+        "Xp": 1000,
+        "Intel": 2000,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "1a213efd-93c3-4c72-ae00-cd8d69fc4435",
+      "Name": "IVY_ALDERFLY_THROWDOWN_NAME",
+      "Description": "IVY_ALDERFLY_THROWDOWN_DESC"
+    },
+    "State": {
+      "Id": "1a213efd-93c3-4c72-ae00-cd8d69fc4435",
+      "ProgressMax": 1
+    },
+    "KntDefinition": {
+      "Id": "1a213efd-93c3-4c72-ae00-cd8d69fc4435",
+      "Tags": [
+        "ivy_alderfly",
+        "medium_xp_intel"
+      ],
+      "Image": "",
+      "HighResImage": "",
+      "Rewards": {
+        "Xp": 750,
+        "Intel": 1400,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "5fc7d2e4-f442-4ea7-81e6-9d75313bbbcb",
+      "Name": "ROSE_TIGERBEETLE_COMPLETION_NAME",
+      "Description": "ROSE_TIGERBEETLE_COMPLETION_DESC"
+    },
+    "State": {
+      "Id": "5fc7d2e4-f442-4ea7-81e6-9d75313bbbcb",
+      "ProgressMax": 1
+    },
+    "KntDefinition": {
+      "Id": "5fc7d2e4-f442-4ea7-81e6-9d75313bbbcb",
+      "Tags": [
+        "rose_tigerbeetle",
+        "hard_xp_intel"
+      ],
+      "Image": "images/tacticalsims/activities/rose_tigerbeetle/challenges/s_rose_tigerbeetle_challenge_valhalla_protocol.jpg",
+      "HighResImage": "images/tacticalsims/activities/rose_tigerbeetle/challenges/rose_tigerbeetle_challenge_valhalla_protocol.jpg",
+      "Rewards": {
+        "Xp": 1000,
+        "Intel": 2000,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "8c0034ef-038f-446c-85ed-56df9b66f980",
+      "Name": "ROSE_TIGERBEETLE_SPEED_NAME",
+      "Description": "ROSE_TIGERBEETLE_SPEED_DESC"
+    },
+    "State": {
+      "Id": "8c0034ef-038f-446c-85ed-56df9b66f980",
+      "ProgressMax": 1
+    },
+    "KntDefinition": {
+      "Id": "8c0034ef-038f-446c-85ed-56df9b66f980",
+      "Tags": [
+        "rose_tigerbeetle",
+        "hard_xp_intel"
+      ],
+      "Image": "images/tacticalsims/activities/rose_tigerbeetle/challenges/s_rose_tigerbeetle_challenge_valhalla_speed.jpg",
+      "HighResImage": "images/tacticalsims/activities/rose_tigerbeetle/challenges/rose_tigerbeetle_challenge_speed.jpg",
+      "Rewards": {
+        "Xp": 1000,
+        "Intel": 2000,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "fc479328-3f28-4337-b682-558b6b2af7c6",
+      "Name": "ROSE_TIGERBEETLE_PRECISION_NAME",
+      "Description": "ROSE_TIGERBEETLE_PRECISION_DESC"
+    },
+    "State": {
+      "Id": "fc479328-3f28-4337-b682-558b6b2af7c6",
+      "ProgressMax": 1
+    },
+    "KntDefinition": {
+      "Id": "fc479328-3f28-4337-b682-558b6b2af7c6",
+      "Tags": [
+        "rose_tigerbeetle",
+        "medium_xp_intel"
+      ],
+      "Image": "images/tacticalsims/activities/rose_tigerbeetle/challenges/s_rose_tigerbeetle_challenge_valhalla_precision.jpg",
+      "HighResImage": "images/tacticalsims/activities/rose_tigerbeetle/challenges/rose_tigerbeetle_challenge_precision.jpg",
+      "Rewards": {
+        "Xp": 750,
+        "Intel": 1400,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "be1eba45-a8bf-4972-b8f8-07765219794c",
+      "Name": "ROSE_TIGERBEETLE_MANEUVERABILITY_NAME",
+      "Description": "ROSE_TIGERBEETLE_MANEUVERABILITY_DESC"
+    },
+    "State": {
+      "Id": "be1eba45-a8bf-4972-b8f8-07765219794c",
+      "ProgressMax": 1
+    },
+    "KntDefinition": {
+      "Id": "be1eba45-a8bf-4972-b8f8-07765219794c",
+      "Tags": [
+        "rose_tigerbeetle",
+        "medium_xp_intel"
+      ],
+      "Image": "images/tacticalsims/activities/rose_tigerbeetle/challenges/s_rose_tigerbeetle_challenge_valhalla_scratch_free.jpg",
+      "HighResImage": "images/tacticalsims/activities/rose_tigerbeetle/challenges/rose_tigerbeetle_challenge_scratch_free.jpg",
+      "Rewards": {
+        "Xp": 750,
+        "Intel": 1400,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "bdae3cbb-75a4-40d0-bd5d-abe7c59a31d7",
+      "Name": "ROSE_TIGERBEETLE_FLAIR_NAME",
+      "Description": "ROSE_TIGERBEETLE_FLAIR_DESC"
+    },
+    "State": {
+      "Id": "bdae3cbb-75a4-40d0-bd5d-abe7c59a31d7",
+      "ProgressMax": 1
+    },
+    "KntDefinition": {
+      "Id": "bdae3cbb-75a4-40d0-bd5d-abe7c59a31d7",
+      "Tags": [
+        "rose_tigerbeetle",
+        "medium_xp_intel"
+      ],
+      "Image": "images/tacticalsims/activities/rose_tigerbeetle/challenges/s_rose_tigerbeetle_challenge_valhalla_flair.jpg",
+      "HighResImage": "images/tacticalsims/activities/rose_tigerbeetle/challenges/rose_tigerbeetle_challenge_flair.jpg",
+      "Rewards": {
+        "Xp": 750,
+        "Intel": 1400,
+        "Unlockables": []
+      },
+      "IsSpoiler": false,
+      "SpoilerRequiredCheckpoint": ""
+    }
+  },
+  {
+    "Definition": {
+      "Id": "74665582-427b-4fc9-8e9a-3b679ac1a738",
+      "Name": "ROSE_TIGERBEETLE_FLIGHT_NAME",
+      "Description": "ROSE_TIGERBEETLE_FLIGHT_DESC"
+    },
+    "State": {
+      "Id": "74665582-427b-4fc9-8e9a-3b679ac1a738",
+      "ProgressMax": 1
+    },
+    "KntDefinition": {
+      "Id": "74665582-427b-4fc9-8e9a-3b679ac1a738",
+      "Tags": [
+        "rose_tigerbeetle",
+        "medium_xp_intel"
+      ],
+      "Image": "images/tacticalsims/activities/rose_tigerbeetle/challenges/s_rose_tigerbeetle_challenge_valhalla_flight.jpg",
+      "HighResImage": "images/tacticalsims/activities/rose_tigerbeetle/challenges/rose_tigerbeetle_challenge_flight.jpg",
+      "Rewards": {
+        "Xp": 750,
+        "Intel": 1400,
         "Unlockables": []
       },
       "IsSpoiler": false,

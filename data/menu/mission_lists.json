@@ -44,14 +44,26 @@
       "394917c6-0b87-42bc-a9ef-649e85b1017b",
       "4c269040-27f4-4f22-b733-5cdafc051bce",
       "29c8470e-e865-475d-ac00-446bda1d40af",
-      "ce75d821-6c24-4006-87b3-0aa21a68d689"
+      "ce75d821-6c24-4006-87b3-0aa21a68d689",
+      "4c12c5a1-4d26-4a00-b21a-b5c82d4f92cd",
+      "8a1acef7-8157-4d2c-bc65-04c6b145e4c8"
     ]
   },
   {
     "Name": "KNT_Operations",
     "Missions": [
       "11ba6d05-0a5c-42a8-a53b-766e845d2404",
-      "bab91fc6-6ce2-42eb-ba38-7d938da6179c"
+      "bab91fc6-6ce2-42eb-ba38-7d938da6179c",
+      "253246f6-08b7-47f9-854e-615a5792089c"
+    ]
+  },
+  {
+    "Name": "KNT_Activities",
+    "Missions": [
+      "e99327f2-f6fd-4abd-b235-7af4a16269ba",
+      "1f5e21dd-82d7-467e-b8c3-8fecfe92fd5a",
+      "d56a1474-fa2d-4dee-a28c-fb571c98d9fa",
+      "54f86136-80d7-46ed-b263-9176519daeae"
     ]
   },
   {

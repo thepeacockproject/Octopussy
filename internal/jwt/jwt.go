@@ -46,6 +46,7 @@ type Claims struct {
 	Region     string   `json:"rgn,omitempty"`
 	GameServer string   `json:"gs,omitempty"`
 	BuildId    string   `json:"bid,omitempty"`
+	EpicDevice string   `json:"epic:dvi,omitempty"`
 	PIS        string   `json:"pis,omitempty"`
 	UserId     string   `json:"userid,omitempty"`
 	Scope      []string `json:"scope,omitempty"`

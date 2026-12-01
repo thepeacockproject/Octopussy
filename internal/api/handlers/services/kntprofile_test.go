@@ -11,6 +11,8 @@ import (
 	"github.com/google/uuid"
 	"github.com/thepeacockproject/Octopussy/internal/api/apitest"
 	"github.com/thepeacockproject/Octopussy/internal/api/handlers/services"
+	"github.com/thepeacockproject/Octopussy/internal/epic"
+	"github.com/thepeacockproject/Octopussy/internal/steam"
 )
 
 func TestSetClientEntitlementsRequiresToken(t *testing.T) {
@@ -117,14 +119,81 @@ func TestGetEntitlementsRequiresToken(t *testing.T) {
 	}
 }
 
+func getEntitlements(t *testing.T, h http.Handler, token string) services.GetEntitlementsResponse {
+	t.Helper()
+	rr := httptest.NewRecorder()
+	req := httptest.NewRequest(http.MethodPost,
+		"/services/KntProfileService/GetEntitlements", nil)
+	req.Header.Set("Authorization", "Bearer "+token)
+	h.ServeHTTP(rr, req)
+
+	if rr.Code != http.StatusOK {
+		t.Fatalf("status = %d, want 200 (body %s)", rr.Code, rr.Body.String())
+	}
+	var resp services.GetEntitlementsResponse
+	if err := json.Unmarshal(rr.Body.Bytes(), &resp); err != nil {
+		t.Fatalf("decode: %v", err)
+	}
+	return resp
+}
+
+func steamLogin(t *testing.T, h http.Handler, steamId string) string {
+	t.Helper()
+	rr := httptest.NewRecorder()
+	h.ServeHTTP(rr, httptest.NewRequest(http.MethodPost, "/oauth/token",
+		strings.NewReader("grant_type=external_steam&gs=steam-prod_1&steam_userid="+steamId)))
+
+	if rr.Code != http.StatusOK {
+		t.Fatalf("login status = %d, want 200 (body %s)", rr.Code, rr.Body.String())
+	}
+	var resp struct {
+		AccessToken string `json:"access_token"`
+	}
+	if err := json.Unmarshal(rr.Body.Bytes(), &resp); err != nil {
+		t.Fatalf("decode login: %v", err)
+	}
+	return resp.AccessToken
+}
+
+func TestGetEntitlementsReturnsStored(t *testing.T) {
+	c, _ := apitest.NewTestController(t)
+	token := steamLogin(t, c.Handler(), "123")
+
+	err := c.Persistence.SetEntitlements(context.Background(), "steam", "123", []string{steam.AppId, "3950810"})
+	if err != nil {
+		t.Fatalf("set entitlements: %v", err)
+	}
+
+	resp := getEntitlements(t, c.Handler(), token)
+	if got := strings.Join(resp.PlatformEntitlements, ","); got != steam.AppId+",3950810" {
+		t.Errorf("PlatformEntitlements = %s, want %s,3950810", got, steam.AppId)
+	}
+}
+
+// TestGetEntitlementsNoneVerified checks that outside tests, a user with no
+// verified entitlements gets none.
+func TestGetEntitlementsNoneVerified(t *testing.T) {
+	c, _ := apitest.NewTestController(t)
+	token := steamLogin(t, c.Handler(), "123")
+	sv, err := steam.NewValidator(steam.Config{Method: steam.MethodSteam, APIKey: "unused"})
+	if err != nil {
+		t.Fatalf("validator: %v", err)
+	}
+	c.Steam = sv
+
+	resp := getEntitlements(t, c.Handler(), token)
+	if resp.PlatformEntitlements == nil || len(resp.PlatformEntitlements) != 0 {
+		t.Errorf("PlatformEntitlements = %v, want non-null empty array", resp.PlatformEntitlements)
+	}
+}
+
 func TestGetEntitlementsReturnsPlatformEntitlements(t *testing.T) {
-	c, token := apitest.NewTestController(t)
-	userId := uuid.Nil.String()
+	c, _ := apitest.NewTestController(t)
 
 	rr := httptest.NewRecorder()
 	req := httptest.NewRequest(http.MethodPost,
 		"/services/KntProfileService/GetEntitlements", nil)
-	req.Header.Set("Authorization", "Bearer "+token(userId))
+	req.Header.Set("Authorization", "Bearer "+steamLogin(t, c.Handler(), "123"))
 	c.Handler().ServeHTTP(rr, req)
 
 	if rr.Code != http.StatusOK {
@@ -135,11 +204,70 @@ func TestGetEntitlementsReturnsPlatformEntitlements(t *testing.T) {
 	if err := json.Unmarshal(rr.Body.Bytes(), &resp); err != nil {
 		t.Fatalf("decode: %v", err)
 	}
-	if len(resp.PlatformEntitlements) != len(services.PlatformEntitlements) {
-		t.Errorf("PlatformEntitlements len = %d, want %d",
-			len(resp.PlatformEntitlements), len(services.PlatformEntitlements))
+	if len(resp.PlatformEntitlements) != len(steam.Catalog) {
+		t.Errorf("PlatformEntitlements len = %d, want %d (NONE catalog)",
+			len(resp.PlatformEntitlements), len(steam.Catalog))
 	}
 	if resp.IoiEntitlements == nil {
 		t.Errorf("IoiEntitlements = nil, want non-null empty array")
+	}
+}
+
+func epicLogin(t *testing.T, h http.Handler, epicId string) string {
+	t.Helper()
+	rr := httptest.NewRecorder()
+	h.ServeHTTP(rr, httptest.NewRequest(http.MethodPost, "/oauth/token",
+		strings.NewReader("grant_type=external_epic&gs=epic-prod_1&epic_userid="+epicId)))
+
+	if rr.Code != http.StatusOK {
+		t.Fatalf("login status = %d, want 200 (body %s)", rr.Code, rr.Body.String())
+	}
+	var resp struct {
+		AccessToken string `json:"access_token"`
+	}
+	if err := json.Unmarshal(rr.Body.Bytes(), &resp); err != nil {
+		t.Fatalf("decode login: %v", err)
+	}
+	return resp.AccessToken
+}
+
+const testEpicId = "f00dfeedf00dfeedf00dfeedf00dfeed"
+
+func TestGetEntitlementsReturnsStoredEpic(t *testing.T) {
+	c, _ := apitest.NewTestController(t)
+	token := epicLogin(t, c.Handler(), testEpicId)
+
+	want := []string{epic.Catalog[0], epic.Catalog[1]}
+	if err := c.Persistence.SetEntitlements(context.Background(), "epic", testEpicId, want); err != nil {
+		t.Fatalf("set entitlements: %v", err)
+	}
+
+	resp := getEntitlements(t, c.Handler(), token)
+	if got := strings.Join(resp.PlatformEntitlements, ","); got != strings.Join(want, ",") {
+		t.Errorf("PlatformEntitlements = %s, want %s", got, strings.Join(want, ","))
+	}
+}
+
+// TestGetEntitlementsEpicNoneVerified checks that outside tests, an Epic user
+// with no verified entitlements gets none.
+func TestGetEntitlementsEpicNoneVerified(t *testing.T) {
+	c, _ := apitest.NewTestController(t)
+	token := epicLogin(t, c.Handler(), testEpicId)
+
+	resp := getEntitlements(t, c.Handler(), token)
+	if len(resp.PlatformEntitlements) != len(epic.Catalog) {
+		t.Errorf("PlatformEntitlements len = %d, want %d (NONE catalog)",
+			len(resp.PlatformEntitlements), len(epic.Catalog))
+	}
+
+	ev, err := epic.NewValidator(epic.Config{Method: epic.MethodEpic})
+	if err != nil {
+		t.Fatalf("validator: %v", err)
+	}
+	c.Epic = ev
+
+	resp = getEntitlements(t, c.Handler(), token)
+	if resp.PlatformEntitlements == nil || len(resp.PlatformEntitlements) != 0 {
+		t.Errorf("PlatformEntitlements = %v, want non-null empty array", resp.PlatformEntitlements)
 	}
 }
