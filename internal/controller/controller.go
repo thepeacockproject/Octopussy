@@ -67,9 +67,18 @@ func (c *Controller) Handler(middlewares ...middleware) http.Handler {
 
 // WriteJSON serializes v as JSON with the given status code.
 func (c *Controller) WriteJSON(w http.ResponseWriter, status int, v any) {
+	// NOTE: we have to manually encode this because json.NewEncoder(w).Encode
+	// inserts a newline at the end, which causes a buffer overflow in the game
+	body, err := json.Marshal(v)
+	if err != nil {
+		c.Log.Error("failed to encode response", slog.String("error", err.Error()))
+		w.WriteHeader(http.StatusInternalServerError)
+		return
+	}
+
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
-	if err := json.NewEncoder(w).Encode(v); err != nil {
-		c.Log.Error("failed to encode response", slog.String("error", err.Error()))
+	if _, err := w.Write(body); err != nil {
+		c.Log.Error("failed to write response", slog.String("error", err.Error()))
 	}
 }
